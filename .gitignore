@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & Temporary files
+*.log
+*.tmp
+tmp/
+temp/
+
+# Common dependency / build artifacts
+node_modules/
+__pycache__/
+.venv/
+venv/
+dist/
+build/

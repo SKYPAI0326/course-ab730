@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam AB-730｜AI 商業專業人士認證備考與刷題系統 v2.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="返回首頁">
+        <div class="brand-badge">AB-730</div>
+        <div>
+          <div class="brand-title">AI 商業專業人士認證備考系統 <span class="ver-pill">v2.0</span></div>
+          <div class="brand-sub">對齊 2026/10/20 官方考綱｜60 題四題型・45 分鐘・700/1000 及格</div>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <nav class="nav-tabs" aria-label="主導覽">
+          <button class="nav-btn active" data-view="home">總覽首頁</button>
+          <button class="nav-btn" data-view="sandbox">考場沙盒指引</button>
+          <button class="nav-btn" data-view="cheatsheet">考前速查卡</button>
+          <button class="nav-btn" data-view="mistakes">
+            錯題本 <span class="pill-count" id="navMistakeCount">0</span>
+          </button>
+        </nav>
+        <button
+          class="btn-bilingual"
+          id="btnGlobalBilingual"
+          type="button"
+          aria-pressed="true"
+          title="切換是否顯示考場英文關鍵字提示 (快捷鍵 K)"
+        >
+          <span class="bilingual-dot" aria-hidden="true"></span>
+          <span id="globalBilingualLabel">雙語關鍵字：開</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-text">
+          <span class="tag-accent">大專校院 12 小時認證研習專用｜v2.0 多題型實戰引擎</span>
+          <h1>系統化刷題，穩取 Exam AB-730 國際認證</h1>
+          <p id="heroDesc">
+            收錄 60 題依官方四大考科配重設計的高擬真題庫（50 題單選＋10 題複選、是非題組與情境配對），支援 45 分鐘全真模考、即時解析、雙語考場關鍵字對照與官方 Exam Sandbox 體驗指引。
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="btnStartMock">開始 45 分鐘全真模考（60 題）</button>
+            <button class="btn btn-accent btn-lg" id="btnStartInteractive">互動題型專攻（多選・是非・配對｜10 題）</button>
+            <button class="btn btn-secondary" id="btnStartQuick15">Day 1 階段檢核（D1+D2｜15 題）</button>
+            <button class="btn btn-secondary" id="btnStartQuick15D2">Day 2 階段檢核（D3+D4｜15 題）</button>
+          </div>
+          <div class="home-toggles">
+            <label class="toggle-inline">
+              <input type="checkbox" id="chkShuffle" checked />
+              <span>隨機打亂題目順序（建議開啟，避免背題號）</span>
+            </label>
+            <label class="toggle-inline">
+              <input type="checkbox" id="chkBilingualHome" checked />
+              <span>顯示考場英文關鍵字（對照官方專有名詞）</span>
+            </label>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-label">累積已練習題數</div>
+            <div class="stat-value" id="statAttempted">0 / 60</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">整體作答正確率</div>
+            <div class="stat-value" id="statAccuracy">--%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">最高模考預估分</div>
+            <div class="stat-value" id="statBestScore">-- / 1000</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">待複習錯題數</div>
+            <div class="stat-value warn" id="statMistakes">0</div>
+          </div>
+          <div class="stat-types-bar" id="statTypesBar">
+            題庫組成：單選 50 ・ 複選 3 ・ 是非題組 4 ・ 情境配對 3
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM SANDBOX HIGHLIGHT BANNER -->
+      <div class="sandbox-banner">
+        <div class="sandbox-banner-body">
+          <span class="sandbox-pill">Day 2 考前 5 分鐘必做</span>
+          <h2>微軟官方 Exam Sandbox 考場介面體驗指引</h2>
+          <p>
+            正式考場除了單選題，還包含<strong>複選題</strong>、<strong>Yes/No 是非題組（換頁不可回頭）</strong>與<strong>拖曳配對題</strong>。上考場前先完成 5 分鐘官方免費沙盒檢核，徹底消除陌生介面焦慮！
+          </p>
+        </div>
+        <div class="sandbox-banner-actions">
+          <button class="btn btn-primary" id="btnGoSandbox">查看 5 分鐘操作指引</button>
+          <a
+            class="btn btn-secondary"
+            href="https://aka.ms/examdemo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >開啟官方沙盒 aka.ms/examdemo ↗</a>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>依四大考科專項練習（即時解析模式）</h2>
+        <button class="btn btn-ghost btn-sm" id="btnResetStats">重置個人紀錄</button>
+      </div>
+      <div class="domain-grid" id="domainGrid"></div>
+
+      <div class="tips-banner">
+        <strong>考場黃金配速與 2026/11/16 更名規則提醒：</strong>
+        正式考試 45 分鐘、及格 700/1000（本系統建議模考穩定達 <strong>800 分 / 80% 以上</strong>再上場；考 AB-730 <strong>不需</strong>付費 Copilot 授權）。題幹出現「Microsoft 365 Copilot」時，除明確涉及<strong>授權（license）</strong>外，一律解讀為更名後的產品 <strong>Microsoft Copilot</strong>。
+      </div>
+    </section>
+
+    <!-- SANDBOX GUIDE VIEW -->
+    <section id="view-sandbox" class="view">
+      <div class="sandbox-hero">
+        <div>
+          <span class="tag-accent">Day 2 14:40–14:45 考前必做（無需登入・完全免費）</span>
+          <h2>微軟官方 Exam Sandbox 考前 5 分鐘體驗指引</h2>
+          <p class="muted">
+            透過 Microsoft Learn 官方免費模擬考場（<code>aka.ms/examdemo</code>），提前熟悉倒數計時、字體調整、四種互動題型與 Mark for Review 標記流程，把 45 分鐘完全留給解題思考。
+          </p>
+        </div>
+        <div class="sandbox-hero-cta">
+          <a
+            class="btn btn-primary btn-lg"
+            href="https://aka.ms/examdemo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >前往官方 Exam Sandbox ↗</a>
+          <button class="btn btn-accent" id="btnSandboxPracticeInteractive">先在本站演練 10 題互動題型</button>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="section-header" style="margin-top:0;">
+          <div>
+            <h3>5 分鐘實機體驗互動檢核清單</h3>
+            <p class="muted">勾選每完成的一步，系統會自動記住你的準備進度。</p>
+          </div>
+          <span class="sandbox-progress-badge" id="sandboxProgressBadge">已完成 0 / 4 步</span>
+        </div>
+        <div class="sandbox-steps" id="sandboxSteps"></div>
+      </div>
+
+      <div class="card-panel">
+        <h3>微軟正式考場四種題型操作與避坑速查</h3>
+        <div class="table-scroll">
+          <table class="cheat-table">
+            <thead>
+              <tr>
+                <th>題型</th>
+                <th>考場介面特徵</th>
+                <th>計分與規則</th>
+                <th>0 基礎必記避坑口訣</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>單選題</strong><br><span class="muted">Single Choice</span></td>
+                <td>圓形單選按鈕（Radio）</td>
+                <td>選出唯一最佳解，答錯不倒扣</td>
+                <td>先讀問題最後一句，再用「權限／端點／即時性／公開或私密」排除干擾項。</td>
+              </tr>
+              <tr>
+                <td><strong>複選題</strong><br><span class="muted">Multi-Select</span></td>
+                <td>方形核取方塊（Checkbox）</td>
+                <td>須完全符合指定數量與項目才得分</td>
+                <td>務必看清題幹寫「選 2 項」還是「選 3 項」，切忌漏選或多選。</td>
+              </tr>
+              <tr>
+                <td><strong>是非題組</strong><br><span class="muted">Yes / No Series</span></td>
+                <td>同一商務情境下逐句判斷 Yes / No</td>
+                <td>逐句判別，<strong>換頁後通常無法回頭修改</strong></td>
+                <td>每句當成獨立是非題審視，按 Next 前務必再次確認不可逆規則。</td>
+              </tr>
+              <tr>
+                <td><strong>情境配對題</strong><br><span class="muted">Drag-and-Drop / Match</span></td>
+                <td>左側選項拖曳至右側對應框（或下拉配對）</td>
+                <td>全部配對正確得分；留意選項是否可重複使用</td>
+                <td>先配最有把握的 2 組縮減範圍（如 Prompt Coach 只改詞不執行、Federated 不落地）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sandbox-tips-grid">
+        <div class="mini-tip-card">
+          <h4>⏱️ 45 分鐘配速鐵律</h4>
+          <p>正式考約 40–50 題，平均每題 <strong>50–60 秒</strong>。卡關超過 45 秒先憑直覺選一個答案並勾選 <strong>Mark for Review</strong>，答錯不倒扣，絕對不要留白！</p>
+        </div>
+        <div class="mini-tip-card">
+          <h4>🔤 中英關鍵字對照心法</h4>
+          <p>即使選擇繁體中文考試介面，專有名詞譯法可能略有差異。平時刷題開啟本站右上角「<strong>雙語關鍵字</strong>」，認熟 <code>Work IQ</code>、<code>Federated</code>、<code>Approval Card</code> 等英文原詞最保險。</p>
+        </div>
+        <div class="mini-tip-card">
+          <h4>🪪 考試無須付費 Copilot 授權</h4>
+          <p>Exam AB-730 為情境電腦化測驗（無實機 Lab），報考與應試僅需微軟帳號透過 Pearson VUE 或 Certiport 進行，不要求個人具備付費授權。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-header">
+        <div>
+          <span class="badge-mode" id="quizModeBadge">全真模考</span>
+          <span class="quiz-progress-text" id="quizProgressText">第 1 / 60 題</span>
+        </div>
+        <div class="quiz-header-right">
+          <div class="timer-box" id="timerBox">45:00</div>
+          <button class="btn btn-ghost btn-sm" id="btnQuitQuiz">結束返回</button>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="quizProgressBar"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="question-card">
+          <div class="q-meta">
+            <span class="q-domain-tag" id="qDomainTag">Domain 1</span>
+            <span class="q-type-tag" id="qTypeTag">單選題</span>
+            <span class="q-topic-tag" id="qTopicTag">主題</span>
+            <span class="q-diff-tag" id="qDiffTag">難度：標準</span>
+            <div class="q-meta-actions">
+              <button class="btn-mini-toggle" id="btnQuizBilingual" type="button" title="切換考場英文關鍵字 (快捷鍵 K)">
+                🔤 英文關鍵字
+              </button>
+              <button class="btn-flag" id="btnFlagQuestion" type="button" title="標記待確認 (快捷鍵 F)">☆ 標記待確認</button>
+            </div>
+          </div>
+
+          <h2 class="q-title" id="qTitle">題目載入中...</h2>
+
+          <div class="en-keywords-bar hidden" id="qEnKeywordsBar" aria-label="考場英文關鍵字"></div>
+
+          <div class="q-instruction hidden" id="qInstruction"></div>
+
+          <div class="options-list" id="optionsList"></div>
+
+          <div class="practice-confirm-row hidden" id="practiceConfirmRow">
+            <span class="confirm-status-text" id="confirmStatusText"></span>
+            <button class="btn btn-primary" id="btnConfirmAnswer" type="button">確認作答並查看解析</button>
+          </div>
+
+          <div class="explanation-box hidden" id="explanationBox">
+            <div class="exp-header" id="expHeader">解析</div>
+            <div class="exp-body" id="expBody"></div>
+            <div class="exp-keywords hidden" id="expKeywords"></div>
+            <div class="exp-ref" id="expRef"></div>
+          </div>
+
+          <div class="q-footer">
+            <button class="btn btn-secondary" id="btnPrev">← 上一題</button>
+            <div class="q-footer-hint" id="qFooterHint">快捷鍵：A–D 選答｜←/→ 換題｜F 標記｜K 雙語</div>
+            <button class="btn btn-primary" id="btnNext">下一題 →</button>
+            <button class="btn btn-success hidden" id="btnSubmitExam">交卷並查看診斷</button>
+          </div>
+        </div>
+
+        <aside class="palette-card">
+          <div class="palette-title">答題卡導覽</div>
+          <div class="palette-legend">
+            <span><i class="dot answered"></i>已答</span>
+            <span><i class="dot partial"></i>未完</span>
+            <span><i class="dot flagged"></i>標記</span>
+            <span><i class="dot current"></i>目前</span>
+          </div>
+          <div class="palette-grid" id="paletteGrid"></div>
+          <button class="btn btn-success btn-block" id="btnSubmitSide" style="margin-top: 16px;">交卷結算</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="view-result" class="view">
+      <div class="result-hero" id="resultHero">
+        <div class="score-ring">
+          <div class="score-num" id="resScoreNum">0</div>
+          <div class="score-max">/ 1000 分</div>
+        </div>
+        <div class="result-summary">
+          <div class="result-status" id="resStatusBadge">評估中</div>
+          <h2 id="resHeadline">測驗完成</h2>
+          <p id="resSubtext"></p>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="btnReviewWrongOnly">只看本次錯題</button>
+            <button class="btn btn-secondary" id="btnReviewAll">檢視全部詳解</button>
+            <button class="btn btn-ghost" id="btnBackHomeFromResult">返回首頁</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <h3>四大領域能力診斷</h3>
+        <div class="domain-bars" id="resDomainBars"></div>
+      </div>
+
+      <div class="card-panel">
+        <h3>各題型作答表現摘要</h3>
+        <div class="type-stats-grid" id="resTypeStats"></div>
+      </div>
+
+      <div class="card-panel">
+        <div class="section-header" style="margin-top:0;">
+          <h3 id="reviewSectionTitle">逐題詳解檢討</h3>
+        </div>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+
+    <!-- MISTAKES VIEW -->
+    <section id="view-mistakes" class="view">
+      <div class="section-header">
+        <div>
+          <h2>個人錯題專攻本</h2>
+          <p class="muted">系統會自動記錄你在模考與練習中答錯的各類題型；重練答對後將自動移出錯題本。</p>
+        </div>
+        <div class="mistake-actions">
+          <button class="btn btn-primary" id="btnPracticeMistakes">開始重練所有錯題</button>
+          <button class="btn btn-ghost btn-sm" id="btnClearMistakes">清空錯題本</button>
+        </div>
+      </div>
+      <div id="mistakeList" class="review-list"></div>
+    </section>
+
+    <!-- CHEATSHEET VIEW -->
+    <section id="view-cheatsheet" class="view">
+      <div class="section-header">
+        <div>
+          <h2>考前 15 分鐘速查卡（六組易混淆對照＋排錯秒殺口訣）</h2>
+          <p class="muted">濃縮自知識庫 07 高頻情境決策矩陣，考前必背邊界一次掌握。</p>
+        </div>
+      </div>
+
+      <div class="cheat-callout">
+        <strong>四大體驗黃金口訣：</strong>
+        <code>Think with Chat → Create in Apps → Delegate to Cowork → Scale with Agents</code>
+      </div>
+
+      <div class="cheat-grid" id="cheatGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Exam AB-730 認證教學與備考專案 v2.0｜單一事實來源：2026/10/20 官方修訂考綱（No-Code・60 題四題型）｜離線可運作
+    </div>
+  </footer>
+
+  <script src="questions-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
