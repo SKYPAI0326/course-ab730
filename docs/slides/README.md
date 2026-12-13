@@ -4,12 +4,13 @@
 
 ---
 
-## 一、簡報交付清單（全套 77 頁完成）
+## 一、簡報交付清單（雙格式雙軌交付）
 
 | 檔案 | 覆蓋範圍 | 頁數 | 對應授課時長 | 狀態 |
 | --- | --- | --- | --- | --- |
-| [`AB730_Day1_Unit0_M01_M02.pptx`](AB730_Day1_Unit0_M01_M02.pptx) | **Day 1**：Unit 0 ＋ Module 1（1A/1B）＋ Module 2（2A/2B）＋ 階段小測 | **41 頁** | **6.0 小時**（平均每核心頁 ~6.9 分鐘） | ✅ Stage 5 子批 A 完成 |
-| [`AB730_Day2_M03_M04_Sprint.pptx`](AB730_Day2_M03_M04_Sprint.pptx) | **Day 2＋考前衝刺**：Module 3 ＋ Module 4 ＋ 6 大易混淆對照 ＋ Exam Sandbox ＋ 正式考照指引 | **36 頁** | **3.0h 授課＋3.0h 衝刺考照**（上午核心頁 ~6.8 分鐘） | ✅ Stage 5 子批 B 完成 |
+| [`AB730_講師授課簡報.html`](AB730_%E8%AC%9B%E5%B8%AB%E6%8E%88%E8%AA%B2%E7%B0%A1%E5%A0%B1.html) | **單檔離線 HTML 雙日整合版（Slidev 教學極簡白板風）**：Unit 0 ＋ M01–M04 ＋ 6 大快篩 ＋ 模考 ＋ Sandbox（低密度大字、Fragments 逐點揭露、自動隱藏 HUD、`S` 鍵獨立演講者視窗、`N` 鍵單螢幕側欄） | **55 頁**（Day 1: 31 / Day 2: 24） | **9.0h 授課＋3.0h 衝刺考照** | ✅ 已完成 |
+| [`AB730_Day1_Unit0_M01_M02.pptx`](AB730_Day1_Unit0_M01_M02.pptx) | **Day 1 PPTX**：Unit 0 ＋ Module 1（1A/1B）＋ Module 2（2A/2B）＋ 階段小測 | **41 頁** | **6.0 小時**（平均每核心頁 ~6.9 分鐘） | ✅ Stage 5 子批 A 完成 |
+| [`AB730_Day2_M03_M04_Sprint.pptx`](AB730_Day2_M03_M04_Sprint.pptx) | **Day 2＋考前衝刺 PPTX**：Module 3 ＋ Module 4 ＋ 6 大易混淆對照 ＋ Exam Sandbox ＋ 正式考照指引 | **36 頁** | **3.0h 授課＋3.0h 衝刺考照**（上午核心頁 ~6.8 分鐘） | ✅ Stage 5 子批 B 完成 |
 
 ---
 
@@ -38,18 +39,38 @@
 
 ---
 
-## 四、維護與自動化檢核指令
+## 四、HTML 簡報講師快捷鍵與維護指令
 
-所有簡報皆由 Python 原生建置腳本產生（共享視覺主題與自動爆版檢核器 `_tools/slide_kit.py`）：
+### HTML 簡報課堂快捷鍵（`AB730_講師授課簡報.html`）
+
+| 快捷鍵 | 功能說明 |
+| --- | --- |
+| `←` / `→` / `Space` | 逐步推進 Fragments（先逐點亮出重點，再換下一頁；亦可點投影片空白處推進） |
+| `Shift + ←` / `Shift + →` | 直接跳上一頁 ／ 下一頁（亦支援 `Home` / `End` 與觸控左右滑動） |
+| `S` | 開啟「獨立副螢幕演講者視窗」（透過 `window.opener` 與投影幕雙向即時同步） |
+| `N` / `P` | 開啟／收合 單螢幕右側講師面板（預設收合維持全畫面純淨投影） |
+| `G` | 開啟 55 頁目錄總覽（支援 Day 1 / Day 2 篩選與快速跳轉） |
+| `R` | 於投影片畫面揭曉／隱藏當前破冰故事或 Lab 解答（講師面板／副螢幕始終預覽） |
+| `T` | 開始／暫停 當頁配速倒數計時器（另提供重設與 `+1 分`） |
+| `D` | 開啟／關閉 零基礎名詞白話詞典快查抽屜（80 詞＋14 觸發字即時搜尋） |
+| `+` / `-` / `F` | 放大／縮小簡報內文字級（四段記憶）；進入／離開全螢幕投影 |
+
+> **介面操作提示**：預設開啟即為 100% 純淨全畫面投影；滑鼠移至螢幕底部邊緣才浮現半透明控制膠囊（HUD），不干擾課堂視覺。
+
+### 自動化建置與檢核指令
 
 ```bash
-# 重新建置並執行結構、講師備忘稿、文字溢位與考點覆蓋檢查
-python3 docs/slides/_tools/build_day1_slides.py
-python3 docs/slides/_tools/build_day2_slides.py
+# 單檔離線 HTML 講師簡報建置與驗證（55 頁、備忘稿、4 張 SVG、62/67 填空、JS 語法與連結）
+python3 -B docs/slides/_tools/build_html_slides.py
+python3 -B docs/slides/_tools/build_html_slides.py --check
+
+# PPTX 重新建置並執行結構、講師備忘稿、文字溢位與考點覆蓋檢查
+python3 -B docs/slides/_tools/build_day1_slides.py
+python3 -B docs/slides/_tools/build_day2_slides.py
 
 # 僅驗證現有 .pptx 檔案（0 錯誤、0 警告）
-python3 docs/slides/_tools/build_day1_slides.py --check
-python3 docs/slides/_tools/build_day2_slides.py --check
+python3 -B docs/slides/_tools/build_day1_slides.py --check
+python3 -B docs/slides/_tools/build_day2_slides.py --check
 ```
 
-> **使用提示**：以 PowerPoint、Keynote 或 Google Slides 開啟時，切換至「演講者檢視（Presenter View）」即可於副螢幕查看每頁完整的計時、口述重點與填空解答。
+> **使用提示**：HTML 簡報以現代瀏覽器離線開啟即可投影（支援列印 16:9 PDF）；PPTX 以 PowerPoint、Keynote 或 Google Slides 開啟時，切換至「演講者檢視（Presenter View）」即可查看備忘稿。

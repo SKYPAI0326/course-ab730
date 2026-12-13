@@ -402,12 +402,14 @@ def check_freshness_and_policy() -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 def check_regression_suite() -> dict[str, Any]:
     commands = [
-        ("題庫 60Q Schema／覆蓋率／均衡檢核", ["python3", "docs/exam-bank/_tools/upgrade_and_validate_bank.py", "--check"]),
-        ("Lab 實作素材（.txt / .xlsx）檢核", ["python3", "labs-assets/_tools/build_lab_assets.py", "--check"]),
+        ("題庫 60Q Schema／覆蓋率／均衡檢核", ["python3", "-B", "docs/exam-bank/_tools/upgrade_and_validate_bank.py", "--check"]),
+        ("Lab 實作素材（.txt / .xlsx）檢核", ["python3", "-B", "labs-assets/_tools/build_lab_assets.py", "--check"]),
         ("刷題系統 JS 語法檢核（app.js）", ["node", "--check", "web-quiz-app/app.js"]),
         ("刷題系統資料語法檢核（questions-data.js）", ["node", "--check", "web-quiz-app/questions-data.js"]),
-        ("Day 1 簡報（41 頁）結構與版面檢核", ["python3", "docs/slides/_tools/build_day1_slides.py", "--check"]),
-        ("Day 2＋衝刺簡報（36 頁）結構與版面檢核", ["python3", "docs/slides/_tools/build_day2_slides.py", "--check"]),
+        ("Day 1 簡報（41 頁）結構與版面檢核", ["python3", "-B", "docs/slides/_tools/build_day1_slides.py", "--check"]),
+        ("Day 2＋衝刺簡報（36 頁）結構與版面檢核", ["python3", "-B", "docs/slides/_tools/build_day2_slides.py", "--check"]),
+        ("電子書互動學員講義檢核", ["python3", "-B", "docs/student-guide/_tools/build_interactive_handout.py", "--check"]),
+        ("講師 HTML 互動簡報檢核", ["python3", "-B", "docs/slides/_tools/build_html_slides.py", "--check"]),
     ]
     issues: list[str] = []
     details: list[str] = []
@@ -421,7 +423,7 @@ def check_regression_suite() -> dict[str, Any]:
             details.append(f"[PASS] {label}: {last_line}")
 
     return {
-        "name": "全專案既有自動化檢核回歸測試（6 項）",
+        "name": "全專案既有自動化檢核回歸測試（8 項）",
         "passed": len(issues) == 0,
         "summary": f"{len(commands) - len(issues)}/{len(commands)} 通過",
         "issues": issues,

@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam AB-730｜互動式學員講義（電子書長文版 v2.0）</title>
+  <style>
+:root {
+  --base-font-size: 19px;
+  --bg: #f3f2ee;
+  --paper: #fcfbf9;
+  --ink: #334155;
+  --ink-strong: #1e293b;
+  --ink-muted: #64748b;
+  --border: #e5e3dc;
+  --primary: #476b8a;
+  --primary-hover: #3b5a75;
+  --primary-soft: #f1f5f8;
+  --accent: #527366;
+  --accent-soft: #f4f6f4;
+  --warn-soft: #f8f6f1;
+  --danger: #a34f4f;
+  --danger-soft: #faf4f4;
+  --success: #2f6b50;
+  --success-soft: #f2f7f4;
+  --indigo: #5c667a;
+  --indigo-soft: #f4f5f7;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--base-font-size);
+  line-height: 1.9;
+}
+
+:focus-visible {
+  outline: 2.5px solid #9ab0c4;
+  outline-offset: 2px;
+}
+
+code.inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86em;
+  background: #f1f0ec;
+  color: var(--ink-strong);
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid #e2dfd7;
+}
+
+/* Minimal Sticky Topbar (54px) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  height: 54px;
+  background: rgba(252, 251, 249, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 12px;
+}
+
+.read-progress {
+  position: fixed;
+  top: 54px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--primary);
+  opacity: 0.65;
+  z-index: 85;
+  transition: width 0.1s linear;
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.btn-toc-mobile {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink-strong);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.brand-mark {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.font-ctrl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.font-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-strong);
+  padding: 5px 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.font-btn:hover { background: #efede7; }
+.font-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.font-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding: 0 5px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-btn {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink-strong);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.tool-btn:hover { background: #efede7; border-color: #d2cfc5; }
+.tool-btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.tool-btn.primary:hover { background: var(--primary-hover); }
+
+/* Book Shell: Left TOC + Central Warm Paper */
+.book-shell {
+  display: flex;
+  max-width: 1220px;
+  margin: 0 auto;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 24px 20px 72px;
+}
+
+.toc-sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 74px;
+  max-height: calc(100vh - 94px);
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.toc-progress-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-link {
+  display: block;
+  padding: 5px 10px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  line-height: 1.45;
+  transition: all 0.12s ease;
+}
+.toc-link.sub {
+  padding-left: 20px;
+  font-size: 12.5px;
+}
+.toc-link:hover { color: var(--ink-strong); background: rgba(252, 251, 249, 0.75); }
+.toc-link.active {
+  color: var(--primary);
+  border-left-color: var(--primary);
+  font-weight: 700;
+  background: var(--paper);
+}
+
+/* Central Paper */
+.paper {
+  flex: 1;
+  min-width: 0;
+  max-width: 860px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 46px 52px;
+  box-shadow: 0 2px 16px rgba(30, 41, 59, 0.03);
+}
+
+.chapter > * { max-width: 760px; }
+
+.chapter-kicker {
+  font-size: 0.72em;
+  font-weight: 800;
+  color: var(--ink-muted);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.paper h1 {
+  margin: 0 0 18px;
+  font-size: 1.65em;
+  line-height: 1.32;
+  color: var(--ink-strong);
+  font-weight: 800;
+}
+
+.paper h2 {
+  margin: 34px 0 12px;
+  font-size: 1.2em;
+  line-height: 1.4;
+  color: var(--ink-strong);
+  font-weight: 800;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 72px;
+}
+
+.paper h3, .paper h4 {
+  margin: 20px 0 8px;
+  font-size: 1em;
+  color: var(--ink-strong);
+}
+
+.paper p { margin: 0 0 14px; }
+.paper p.lead { font-size: 1.02em; color: var(--ink); }
+.paper ul, .paper ol { margin: 0 0 16px; padding-left: 24px; }
+.paper li { margin-bottom: 8px; }
+
+.chapter-divider {
+  border: none;
+  border-top: 1.5px dashed #dcd9cf;
+  margin: 44px 0;
+}
+
+/* Clean Editorial Tables */
+table.book-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 22px;
+  font-size: 0.88em;
+  line-height: 1.65;
+}
+table.book-table th, table.book-table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+table.book-table th {
+  font-weight: 800;
+  color: var(--ink-strong);
+  border-bottom: 2px solid #d5d2c8;
+  background: #f5f4ef;
+}
+
+/* Low-Contrast Soft Callouts & Stories */
+.callout {
+  border-left: 3.5px solid #869eb3;
+  background: var(--primary-soft);
+  padding: 13px 16px;
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0 20px;
+  font-size: 0.92em;
+}
+.callout.callout-warn { border-left-color: #c4ae86; background: var(--warn-soft); }
+.callout.callout-danger { border-left-color: #c49595; background: var(--danger-soft); }
+.callout ol, .callout ul { margin: 6px 0 0; }
+
+.story-box {
+  border-left: 3.5px solid #bab4a8;
+  background: #f7f6f2;
+  padding: 14px 18px;
+  border-radius: 0 10px 10px 0;
+  margin: 16px 0 24px;
+}
+.story-label {
+  font-size: 0.78em;
+  font-weight: 800;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+.story-reveal summary {
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: 6px;
+}
+.story-reveal p {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed #d5d2c8;
+  font-size: 0.9em;
+}
+
+/* Diagrams */
+.diagram-fig {
+  margin: 20px 0 24px;
+  padding: 14px;
+  background: #faf9f6;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.diagram-fig figcaption {
+  text-align: center;
+  font-size: 0.76em;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+/* Inline Clickable Term Tip */
+button.term-tip {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 1.5px dashed #8fa6ba;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+  padding: 0 1px;
+  cursor: pointer;
+}
+button.term-tip:hover {
+  background: var(--primary-soft);
+  border-bottom-style: solid;
+}
+
+/* Floating Term Popover */
+.term-popover {
+  position: fixed;
+  z-index: 120;
+  width: min(360px, calc(100vw - 24px));
+  background: var(--paper);
+  border: 1.5px solid #cbd5df;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 28px rgba(30, 41, 59, 0.14);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.term-popover-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.term-popover-title { font-weight: 800; color: var(--ink-strong); font-size: 15.5px; }
+.term-popover-close {
+  border: none;
+  background: #efede7;
+  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.one-line-lead {
+  background: #f4f6f4;
+  border-left: 3.5px solid #95ada1;
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  margin: 12px 0 16px;
+  font-size: 0.93em;
+  color: #32473d;
+}
+.takeaway-line {
+  background: #f8f6f1;
+  border-left: 3.5px solid #c5b18c;
+  padding: 9px 14px;
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0 22px;
+  font-size: 0.9em;
+  color: #574b38;
+}
+
+/* Inline Blanks Box inside Chapter */
+.blanks-box {
+  margin: 22px 0;
+  padding: 18px 20px;
+  background: #f7f6f2;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.blanks-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.blanks-head-title { font-weight: 800; font-size: 0.9em; color: var(--ink-strong); }
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background: var(--paper);
+  border: 1px dashed #d5d2c8;
+  border-radius: 10px;
+  align-items: center;
+}
+.word-bank-label {
+  font-size: 0.74em;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+.word-chip {
+  border: 1px solid #cbd5df;
+  background: var(--primary-soft);
+  color: var(--ink-strong);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.8em;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.12s ease;
+}
+.word-chip:hover { background: #e3ebf2; }
+.word-chip.used {
+  background: #f1f0ec;
+  border-color: var(--border);
+  color: #9aa3ad;
+}
+.blank-input.is-active-slot {
+  border-bottom-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 2px #d8e1ea;
+}
+.blank-row {
+  padding: 8px 0;
+  border-top: 1px dashed #e2dfd7;
+  font-size: 0.9em;
+  line-height: 2.05;
+}
+.blank-qnum {
+  font-weight: 800;
+  color: var(--primary);
+  margin-right: 6px;
+}
+.blank-input {
+  border: none;
+  border-bottom: 2px solid #a8b0b8;
+  background: var(--paper);
+  border-radius: 5px 5px 2px 2px;
+  padding: 2px 8px;
+  font-size: 0.92em;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--ink-strong);
+  min-width: 100px;
+  max-width: 210px;
+}
+.blank-input.short { min-width: 54px; max-width: 85px; text-align: center; }
+.blank-input:focus { outline: none; border-bottom-color: var(--primary); background: var(--primary-soft); }
+.blank-input.is-correct { border-bottom-color: var(--success); background: var(--success-soft); color: var(--success); }
+.blank-input.is-wrong { border-bottom-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+.btn-mini-hint {
+  border: 1px solid #d5d2c8;
+  background: var(--paper);
+  color: var(--ink-muted);
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.ans-pill {
+  font-size: 0.78em;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  margin-left: 3px;
+}
+.ans-pill.ok { background: #e6efe9; color: var(--success); }
+.ans-pill.ng { background: #f4e8e8; color: var(--danger); }
+
+/* Practice & Mini Quizzes */
+.practice-block {
+  margin: 18px 0 22px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.practice-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.practice-head h4 { margin: 0; font-size: 0.96em; }
+.practice-tag {
+  font-size: 0.72em;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid #d0dcd5;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.inline-asset-link {
+  display: inline-block;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  margin-right: 10px;
+}
+.inline-asset-link:hover { text-decoration: underline; }
+
+.track-tab-btns {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.track-tab-btn {
+  border: 1px solid var(--border);
+  background: #f5f4ef;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-family: inherit;
+}
+.track-tab-btn.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: #c2d0dc;
+}
+.track-pane { display: none; font-size: 0.9em; }
+.track-pane.active { display: block; }
+
+.inline-chk {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 4px;
+  font-size: 0.88em;
+  cursor: pointer;
+}
+.inline-chk input { margin-top: 6px; accent-color: var(--success); }
+
+.checkpoint-strip {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: #f4f7f5;
+  border: 1px solid #d5e0d9;
+  border-radius: 10px;
+}
+.checkpoint-title { font-weight: 800; font-size: 0.88em; color: var(--success); margin-bottom: 6px; }
+
+.mini-quiz-inline {
+  margin: 16px 0 20px;
+  padding: 16px 18px;
+  background: #f5f6f8;
+  border: 1px solid #dfe2e8;
+  border-radius: 12px;
+}
+.mini-q-item {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 11px 13px;
+  margin-top: 10px;
+  font-size: 0.88em;
+}
+.mini-fb { margin-top: 6px; font-size: 0.82em; font-weight: 700; }
+.mini-fb.ok { color: var(--success); }
+.mini-fb.ng { color: var(--danger); }
+.mini-fb.info { color: var(--primary); }
+
+/* Wizard & Traps */
+.wiz-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.wiz-chip {
+  border: 1px solid var(--border);
+  background: #f5f4ef;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+}
+.wiz-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.wiz-panel {
+  border: 1.5px solid #cbd5df;
+  background: var(--primary-soft);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 0.9em;
+}
+.traps-list li { margin-bottom: 12px; }
+.trap-detail { font-size: 0.9em; color: var(--ink); }
+
+/* Cheat Sheet Masking */
+.cheat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cheat-actions { display: flex; gap: 8px; }
+.mantra-masked .mantra-cell {
+  filter: blur(6px);
+  user-select: none;
+  cursor: pointer;
+}
+.mantra-masked tr.revealed .mantra-cell {
+  filter: none;
+  user-select: auto;
+}
+
+/* Right Slide-out Glossary Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 41, 59, 0.25);
+  z-index: 100;
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(520px, 100vw);
+  height: 100vh;
+  background: var(--paper);
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 28px rgba(30, 41, 59, 0.12);
+}
+.drawer-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px;
+}
+.drawer-search {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-size: 14.5px;
+  font-family: inherit;
+  background: #fff;
+  margin-bottom: 10px;
+}
+.drawer-term-row {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.flashcard-box {
+  border: 1.5px solid #cbd5df;
+  border-radius: 14px;
+  padding: 22px 20px;
+  min-height: 210px;
+  cursor: pointer;
+  background: var(--primary-soft);
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--ink-muted); font-size: 0.85em; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .btn-toc-mobile { display: inline-block; }
+  .toc-sidebar {
+    position: fixed;
+    top: 54px;
+    left: 0;
+    height: calc(100vh - 54px);
+    background: var(--paper);
+    z-index: 90;
+    padding: 16px;
+    border-right: 1px solid var(--border);
+    box-shadow: 6px 0 24px rgba(30, 41, 59, 0.1);
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+  }
+  .toc-sidebar.open { transform: translateX(0); }
+  .paper { padding: 26px 20px; }
+}
+
+/* Print Styles: Only print 1-page cheat sheet */
+@media print {
+  body { background: #ffffff; color: #000000; font-size: 9.5pt; line-height: 1.35; }
+  .topbar, .read-progress, .toc-sidebar, .no-print, .chapter-divider,
+  #sec-unit0, #sec-ch1, #sec-ch2, #sec-ch3, #sec-ch4, #sec-appa, .drawer, .drawer-backdrop, .term-popover {
+    display: none !important;
+  }
+  .book-shell { display: block; padding: 0; margin: 0; max-width: 100%; }
+  .paper { border: none; box-shadow: none; padding: 0; max-width: 100%; background: #ffffff; }
+  .chapter > * { max-width: 100%; }
+  #sec-appb h1 { font-size: 14pt; margin-bottom: 6px; }
+  table.book-table th, table.book-table td { padding: 4px 6px; font-size: 9pt; }
+  .mantra-masked .mantra-cell { filter: none !important; }
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-left">
+      <button type="button" class="btn-toc-mobile" id="btnMobileToc" aria-label="開啟章節目錄">☰ 目錄</button>
+      <span class="brand-mark">AB-730</span>
+      <span class="brand-name">互動式學員講義 <span style="font-weight:400;color:#64748b;">v2.0</span></span>
+    </div>
+    <div class="top-tools">
+      <div class="font-ctrl" role="group" aria-label="調整字體大小">
+        <button type="button" class="font-btn" id="btnFontDec" title="縮小字體">A-</button>
+        <span class="font-label" id="fontSizeLabel">19px</span>
+        <button type="button" class="font-btn" id="btnFontInc" title="放大字體">A+</button>
+      </div>
+      <button type="button" class="tool-btn" id="btnOpenGlossary">📖 名詞詞典</button>
+      <button type="button" class="tool-btn" id="btnPrintCheat">🖨️ 列印 1 頁紙</button>
+      <a class="tool-btn primary" href="../../web-quiz-app/index.html">🚀 60 題刷題網</a>
+    </div>
+  </header>
+  <div class="read-progress" id="readProgress"></div>
+
+  <div class="book-shell">
+    <aside class="toc-sidebar" id="tocSidebar" aria-label="講義章節目錄">
+      <div class="toc-progress-pill" id="tocBlankProgress">隨堂填空：0 / 67</div>
+      <ul class="toc-list" id="tocList">
+        <li><a class="toc-link" href="#sec-unit0">序章｜閱讀前先懂的 4 件事</a></li>
+        <li><a class="toc-link sub" href="#sec-unit0-rules">考試規格與兩條鐵律</a></li>
+        <li><a class="toc-link sub" href="#sec-unit0-campus">企業 vs. 校園對照</a></li>
+        <li><a class="toc-link" href="#sec-ch1">第 1 章｜AI 基礎與資料保護</a></li>
+        <li><a class="toc-link sub" href="#sec-ch1-grounding">1.1 雙重接地與三大上下文</a></li>
+        <li><a class="toc-link sub" href="#sec-ch1-experiences">1.2 四大介面與免費/付費</a></li>
+        <li><a class="toc-link sub" href="#sec-ch1-rai">1.3 負責任 AI 與 EDP 三把鎖</a></li>
+        <li><a class="toc-link sub" href="#sec-ch1-practice">1.4 本章實作與填空</a></li>
+        <li><a class="toc-link" href="#sec-ch2">第 2 章｜提示詞與 Notebooks</a></li>
+        <li><a class="toc-link sub" href="#sec-ch2-prompt">2.1 GCSE 與模型選擇</a></li>
+        <li><a class="toc-link sub" href="#sec-ch2-tools">2.2 / 參照・Prompt Lab・排程</a></li>
+        <li><a class="toc-link sub" href="#sec-ch2-memory">2.3 Memory 與暫時對話</a></li>
+        <li><a class="toc-link sub" href="#sec-ch2-notebooks">2.4 Notebooks 四大陷阱</a></li>
+        <li><a class="toc-link sub" href="#sec-ch2-practice">2.5 本章實作與填空</a></li>
+        <li><a class="toc-link" href="#sec-ch3">第 3 章｜連接器・App・會議</a></li>
+        <li><a class="toc-link sub" href="#sec-ch3-connectors">3.1 Synced vs. Federated</a></li>
+        <li><a class="toc-link sub" href="#sec-ch3-apps">3.2 Excel 反灰三查與 Outlook</a></li>
+        <li><a class="toc-link sub" href="#sec-ch3-meetings">3.3 會議三工具與 Pages</a></li>
+        <li><a class="toc-link sub" href="#sec-ch3-practice">3.4 本章實作與填空</a></li>
+        <li><a class="toc-link" href="#sec-ch4">第 4 章｜預建代理與 Cowork</a></li>
+        <li><a class="toc-link sub" href="#sec-ch4-agents">4.1 五大預建與自訂代理</a></li>
+        <li><a class="toc-link sub" href="#sec-ch4-cowork">4.2 Cowork 安全控制機制</a></li>
+        <li><a class="toc-link sub" href="#sec-ch4-skills">4.3 Skills 自訂技能規格</a></li>
+        <li><a class="toc-link sub" href="#sec-ch4-practice">4.4 實作・填空・自我檢核</a></li>
+        <li><a class="toc-link" href="#sec-appa">附錄 A｜10 秒情境快查與鐵律</a></li>
+        <li><a class="toc-link" href="#sec-appb">附錄 B｜🎯 考前 1 頁紙</a></li>
+      </ul>
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e5e3dc;font-size:12px;">
+        <a href="https://aka.ms/examdemo" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:none;font-weight:700;">🖥️ 官方 Exam Sandbox →</a>
+      </div>
+    </aside>
+
+    <main class="paper">
+<!-- 序章 -->
+    <article id="sec-unit0" class="chapter">
+      <div class="chapter-kicker">序章｜Orientation</div>
+      <h1>閱讀前先懂的 4 件事與考場規則</h1>
+      <p class="lead">
+        這份講義專為<strong>沒有企業 IT 背景的大專生</strong>編寫。你不需要先用過公司的行政系統，只要順著章節讀下去——遇到藍色虛線標記的英文專有名詞，<strong>點一下就會就地浮出校園白話比喻</strong>；每章最後附上隨堂填空與實作練習，讀完就能直接上陣模考。
+      </p>
+
+      <h2 id="sec-unit0-rules">一、AB-730 考試規格與兩條必背原則</h2>
+      <p>
+        <strong>Exam AB-730（Microsoft Certified: AI Business Professional）</strong>測驗的是你「在商業情境裡能不能選對 Microsoft Copilot 工具、守住資安與權限紅線」，而不是考你寫程式。整場考試共 <strong>45 分鐘</strong>、約 45–60 題、及格分數為 <strong>700 / 1000</strong>。換算下來，平均每題只有 <strong>50–60 秒</strong>可以作答，因此答題節奏非常明確：<em>先看最後一句問什麼，再回題幹抓觸發字</em>。
+      </p>
+      <div class="callout callout-info">
+        <strong>考場兩條必背鐵律（對齊 2026 年最新考綱）：</strong>
+        <ol>
+          <li><strong>2026/11/16 更名過渡規則</strong>：微軟已將產品更名為 <strong>Microsoft Copilot</strong>。當考題寫出「Microsoft 365 Copilot」時，<strong>除非題幹明確在談購買或指派授權（<button type="button" class="term-tip" data-term="A4">License</button>），否則一律解讀為產品本身 Microsoft Copilot</strong>。</li>
+          <li><strong>不需付費授權也可應考</strong>：正式考試測驗的是觀念判斷與操作邏輯，實作則採「Track A（免費學校／公司 <button type="button" class="term-tip" data-term="A1">Entra ID</button> 帳號）」與「Track B（付費授權）」雙軌並行。</li>
+        </ol>
+      </div>
+
+      <h2 id="sec-unit0-campus">二、用「大學校園」秒懂企業 IT 世界</h2>
+      <p>考題裡常出現「組織、租戶、管理員、授權」等陌生字眼。其實把它們對應到你每天生活的大學，立刻就懂了：</p>
+      <table class="book-table">
+        <thead><tr><th>企業世界</th><th>學校世界的對應</th><th>一句話白話</th></tr></thead>
+        <tbody><tr><td><strong>公司（組織）</strong></td><td>一所大學</td><td>公司買了 Microsoft 365，就像學校有自己的校務系統</td></tr>
+<tr><td><strong>IT 管理員（Admin）</strong></td><td>學校電算中心</td><td>決定誰能開什麼功能、誰能看什麼檔案</td></tr>
+<tr><td><strong>授權（License）</strong></td><td>學生證上的「付費加選資格」</td><td>有付費授權才能用進階功能；免費版也能用基本 Copilot Chat</td></tr></tbody>
+      </table>
+
+      <div class="blanks-box" data-blank-chapter="unit0"></div>
+    </article>
+
+    <hr class="chapter-divider" />
+
+    <!-- 第 1 章 -->
+    <article id="sec-ch1" class="chapter">
+      <div class="chapter-kicker">第 1 章｜Domain 1（官方佔比 25–30%，全卷最高！）</div>
+      <h1>生成式 AI 基礎與企業資料保護</h1>
+
+      <div class="story-box">
+        <div class="story-label">📖 開場小故事：實習生小明的兩個擔心</div>
+        <p>
+          大四實習生小明剛進公司，公司只有配發免費的 <button type="button" class="term-tip" data-term="A1">Entra ID</button> Copilot Chat，還沒幫實習生買付費授權。小明很焦慮：「我用免費版 Copilot Chat 問專案問題，會不會害公司機密被微軟拿去訓練 AI？」同一天，人資主管把一份「高度機密」的部門薪資表放在人資專屬 <button type="button" class="term-tip" data-term="E2">SharePoint</button> 資料夾裡，小明好奇跑去問 Copilot：「請問我們部門的薪資範圍是多少？」——<strong>這兩件事分別會發生什麼結果？</strong>
+        </p>
+        <details class="story-reveal">
+          <summary>想一想，點這裡看答案</summary>
+          <p>
+            ① <strong>機密不會被拿去訓練 AI</strong>：只要是用工作或學校的 Entra ID 帳號登入，就算是免費版 Copilot Chat 也享有 <strong><button type="button" class="term-tip" data-term="C1">EDP</button>（企業資料保護）</strong>。<br>
+            ② <strong>Copilot 不會透露薪資</strong>：小明本來就沒有權限打開人資資料夾，透過 <button type="button" class="term-tip" data-term="B2">Microsoft Graph</button> 的權限繼承把關，Copilot 絕不會越權揭露任何他無權查看的資料。
+          </p>
+        </details>
+      </div>
+
+      <h2 id="sec-ch1-grounding">1.1 Copilot 為什麼不會胡說八道？雙重接地與三大上下文</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>一般 AI 像沒看過課本卻硬背猜題的同學；Copilot 則是先幫你去圖書館查證、檢查你有沒有借閱證，再把答案加上頁碼交給你。</div>
+      <p>
+        這個先查資料、再回答的機制，叫做<strong>雙重接地（Two-step <button type="button" class="term-tip" data-term="B3">Grounding</button>）</strong>。其中大語言模型（<button type="button" class="term-tip" data-term="B1">LLM</button>）只負責組織文字，真正管資料位置和門禁權限的，是 <strong><button type="button" class="term-tip" data-term="B2">Microsoft Graph</button></strong>。
+      </p>
+      <p>
+        當你送出問題時，請求會先經過 Graph 檢查權限、撈出你能看的文件交給 LLM；回答寫好後，Graph 還會再做一次合規把關，最後附上可點擊查證的引用來源（<button type="button" class="term-tip" data-term="B7">Citations</button>）。
+      </p>
+
+      <figure class="diagram-fig">
+        <svg viewBox="0 0 760 132" width="100%" role="img" aria-label="雙重接地架構資料流程圖">
+          <defs>
+            <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#8c96a0"/>
+            </marker>
+          </defs>
+          <rect x="6" y="24" width="112" height="76" rx="10" fill="#f6f7f8" stroke="#c8cdd3" stroke-width="1.4"/>
+          <text x="62" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#2d3b48">1. Prompt</text>
+          <text x="62" y="75" text-anchor="middle" font-size="11.5" fill="#556372">使用者提問</text>
+
+          <line x1="120" y1="62" x2="146" y2="62" stroke="#8c96a0" stroke-width="1.6" marker-end="url(#arr1)"/>
+
+          <rect x="150" y="16" width="152" height="92" rx="10" fill="#eef3f6" stroke="#b6c3cf" stroke-width="1.5"/>
+          <text x="226" y="45" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2d3b48">2. Graph 預處理</text>
+          <text x="226" y="65" text-anchor="middle" font-size="11" fill="#556372">提取有權限之 Work IQ</text>
+          <text x="226" y="83" text-anchor="middle" font-size="11" fill="#556372">第一步接地（守門）</text>
+
+          <line x1="304" y1="62" x2="330" y2="62" stroke="#8c96a0" stroke-width="1.6" marker-end="url(#arr1)"/>
+
+          <rect x="334" y="24" width="116" height="76" rx="10" fill="#f6f7f8" stroke="#c8cdd3" stroke-width="1.4"/>
+          <text x="392" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#2d3b48">3. LLM 推理</text>
+          <text x="392" y="75" text-anchor="middle" font-size="11.5" fill="#556372">大腦組織答案</text>
+
+          <line x1="452" y1="62" x2="478" y2="62" stroke="#8c96a0" stroke-width="1.6" marker-end="url(#arr1)"/>
+
+          <rect x="482" y="16" width="144" height="92" rx="10" fill="#f3f6f4" stroke="#9fb6ac" stroke-width="1.5"/>
+          <text x="554" y="45" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2d3b48">4. Graph 後處理</text>
+          <text x="554" y="65" text-anchor="middle" font-size="11" fill="#556372">合規 / DLP 再把關</text>
+          <text x="554" y="83" text-anchor="middle" font-size="11" fill="#556372">第二步接地</text>
+
+          <line x1="628" y1="62" x2="652" y2="62" stroke="#8c96a0" stroke-width="1.6" marker-end="url(#arr1)"/>
+
+          <rect x="656" y="24" width="98" height="76" rx="10" fill="#f3f6f4" stroke="#9fb6ac" stroke-width="1.4"/>
+          <text x="705" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2d3b48">5. 回應</text>
+          <text x="705" y="75" text-anchor="middle" font-size="11" fill="#556372">＋Citations</text>
+        </svg>
+        <figcaption>圖 1｜Copilot 雙重接地架構：進去前先過權限，出來前再驗合規。</figcaption>
+      </figure>
+
+      <p>在接地的過程中，Copilot 會從<strong>三大上下文來源（Context）</strong>找資料：</p>
+      <ul>
+        <li><strong><button type="button" class="term-tip" data-term="B4">Work IQ</button>（組織工作智慧層）</strong>：串聯 <strong>Microsoft 365</strong>（Email、行事曆、Teams、雲端檔案）、<strong>Dynamics 365</strong>、<strong>Power Platform（Dataverse）</strong>與外部連接器，掌握你正在做的專案脈絡。</li>
+        <li><strong><button type="button" class="term-tip" data-term="B5">Web Data / Bing</button>（公開網頁資料）</strong>：查最新公開資訊。必考細節：送往 Bing 的查詢<strong>不適用歐盟資料邊界（EU Data Boundary）</strong>，但仍受條款保護、<strong>不會訓練基礎模型</strong>。</li>
+        <li><strong><button type="button" class="term-tip" data-term="B6">In-App Context</button>（當前 App 內容）</strong>：在 Word、Excel 或 Outlook 開啟側邊欄時，優先鎖定你眼前正開著的那份檔案或信件。</li>
+      </ul>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>Graph 是門禁守門員，LLM 只是大腦；Bing 查網頁不受歐盟邊界保護，但照樣不訓練模型。</div>
+
+      <h2 id="sec-ch1-experiences">1.2 四大工作介面怎麼選？邊界與免費／付費差異</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>就像做報告一樣：先和朋友討論方向、再打開軟體動手做、忙不過來就請工讀生跑腿，最後把固定雜事交給專屬助教。</div>
+      <p>這四個階段，就是考場上最常考的四大體驗階梯——從左到右，任務越來越自動化：</p>
+
+      <figure class="diagram-fig">
+        <svg viewBox="0 0 760 116" width="100%" role="img" aria-label="四大工作介面階梯圖">
+          <rect x="8" y="14" width="172" height="88" rx="10" fill="#eef3f6" stroke="#b6c3cf" stroke-width="1.4"/>
+          <text x="94" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#2d3b48">① Think with Chat</text>
+          <text x="94" y="63" text-anchor="middle" font-size="11.5" fill="#2d3b48">Copilot Chat</text>
+          <text x="94" y="83" text-anchor="middle" font-size="11" fill="#556372">討論、摘要、跨檔比較</text>
+
+          <rect x="198" y="14" width="172" height="88" rx="10" fill="#f3f6f4" stroke="#9fb6ac" stroke-width="1.4"/>
+          <text x="284" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#2d3b48">② Create in Apps</text>
+          <text x="284" y="63" text-anchor="middle" font-size="11.5" fill="#2d3b48">Copilot in M365 Apps</text>
+          <text x="284" y="83" text-anchor="middle" font-size="11" fill="#556372">在 Word/Excel/PPT 改內容</text>
+
+          <rect x="388" y="14" width="172" height="88" rx="10" fill="#f6f7f8" stroke="#c8cdd3" stroke-width="1.4"/>
+          <text x="474" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#2d3b48">③ Delegate to Cowork</text>
+          <text x="474" y="63" text-anchor="middle" font-size="11.5" fill="#2d3b48">Copilot Cowork</text>
+          <text x="474" y="83" text-anchor="middle" font-size="11" fill="#556372">跨 App 多步驟跑腿代辦</text>
+
+          <rect x="578" y="14" width="174" height="88" rx="10" fill="#f7f4ee" stroke="#ccbda2" stroke-width="1.4"/>
+          <text x="665" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#2d3b48">④ Scale with Agents</text>
+          <text x="665" y="63" text-anchor="middle" font-size="11.5" fill="#2d3b48">Prebuilt / Custom Agents</text>
+          <text x="665" y="83" text-anchor="middle" font-size="11" fill="#556372">專人助教／SOP 規模分發</text>
+        </svg>
+        <figcaption>圖 2｜四大體驗決策階梯：先想清楚 → 進 App 製作 → 委派 Cowork 執行 → 用 Agents 量產。</figcaption>
+      </figure>
+
+      <p>每個軟體裡的 Copilot 都有明確邊界，考題常拿「跨界動作」當陷阱：</p>
+      <ul>
+        <li><strong>Word Copilot</strong>：負責草擬與改寫文件，<strong>不負責寄信</strong>。</li>
+        <li><strong>Outlook Copilot</strong>：負責摘要信串與潤飾草稿，<strong>不直接替你排程會議</strong>（排程屬行事曆或 Cowork）。</li>
+        <li><strong>雲端檔案限制</strong>：想在對話用 <code class="inline-code">/</code> 找檔案，檔案必須存放在雲端（OneDrive 或 SharePoint），未同步的本機檔案找不到。</li>
+      </ul>
+      <p>
+        最後記住<strong>免費版（Entra ID）與付費版</strong>的最大差別：<strong>兩者都享有 EDP 資料保護</strong>！免費版缺的是無法跨組織自動翻找你的 Work IQ，只能查網頁或當下手動上傳的單檔，且受 <button type="button" class="term-tip" data-term="F8">Fair use limits</button> 公平使用限制。
+      </p>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>免費版也有 EDP 不訓練模型，只是不能自動搜全公司信件與檔案。</div>
+
+      <h2 id="sec-ch1-rai">1.3 負責任 AI 六大原則、三大風險與 EDP 三把鎖</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>讓 AI 幫忙做事，就像聘請實習生：不能歧視別人、出事要能查證源頭、公司機密不能外洩，最後簽名負責的一定是人類。</div>
+      <p>微軟提出六大負責任 AI（Responsible AI）原則，考試最愛比較 <strong>Fairness</strong> 與 <strong>Inclusiveness</strong>：</p>
+      <ul>
+        <li><strong><button type="button" class="term-tip" data-term="D1">Fairness</button>（公平性）</strong>：AI 輸出不歧視特定性別、種族或群體（模型無偏見）。</li>
+        <li><strong><button type="button" class="term-tip" data-term="D4">Inclusiveness</button>（包容性）</strong>：設計無障礙功能，讓身障者與多元族群都能順利使用（如字幕、讀屏）。</li>
+        <li><strong><button type="button" class="term-tip" data-term="D2">Reliability &amp; Safety</button></strong>與 <strong><button type="button" class="term-tip" data-term="D3">Privacy &amp; Security</button></strong>：系統穩定安全，且嚴格保護隱私與權限。</li>
+        <li><strong><button type="button" class="term-tip" data-term="D5">Transparency</button>（透明度）</strong>：附上可點擊查證的引用來源（Citations），讓人看懂依據。</li>
+        <li><strong><button type="button" class="term-tip" data-term="D6">Accountability</button>（當責性）</strong>：人類永遠對最終決策負全部責任。</li>
+      </ul>
+      <p>遇到 AI 三大常見風險時，考題標準解法很固定：</p>
+      <ul>
+        <li><strong><button type="button" class="term-tip" data-term="C10">幻覺（Hallucination）</button></strong>：對策是做<strong>引用來源查核（Citation check）</strong>與交叉比對。</li>
+        <li><strong><button type="button" class="term-tip" data-term="C9">提示詞注入（Prompt Injection）</button></strong>：外部文件偷藏惡意指令時，靠警覺外部來源＋權限邊界／核准閘門防堵。</li>
+        <li><strong><button type="button" class="term-tip" data-term="C11">過度依賴（Over-reliance）</button></strong>：凡對外寄信、財務或人事決策，必經<strong><button type="button" class="term-tip" data-term="C12">人機迴圈（Human-in-the-loop）</button></strong>人工覆核。</li>
+      </ul>
+      <div class="callout callout-warn">
+        <strong>企業資料保護（EDP）的三把鎖：</strong>① <strong>Graph 權限繼承</strong>（你原本無權看的檔案，Copilot 絕不吐出）；② <strong>Purview <button type="button" class="term-tip" data-term="C5">敏感度標籤</button>繼承</strong>（從有標籤檔案衍生的新檔會<strong>自動繼承</strong>該標籤）；③ <strong><button type="button" class="term-tip" data-term="C6">DLP</button> 資料外洩防護</strong>（阻擋機密外傳）。Copilot 找不到某檔案，通常是保護機制正常運作！
+      </div>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>Fairness＝不歧視、Inclusiveness＝無障礙；有標籤檔案生出的新檔會自動繼承標籤。</div>
+
+      <h2 id="sec-ch1-practice">1.4 本章實作與隨堂練習</h2>
+      <div class="mini-quiz-inline" data-quiz-mod="M01"></div>
+      
+        <div class="practice-block">
+          <div class="practice-head">
+            <span class="practice-tag">Lab 1B 實機診斷</span>
+            <h4>Lab 1B：免費版 vs. 付費版實機與情境診斷（15 分鐘）</h4>
+          </div>
+          <p class="asset-row">實作素材：<a class="inline-asset-link" href="../../labs-assets/Lab1_校園創業競賽簡章_含PromptInjection測試.md" target="_blank" rel="noopener noreferrer">📄 labs-assets/Lab1_校園創業競賽簡章_含PromptInjection測試.md</a> <a class="inline-asset-link" href="../../labs-assets/Lab1_校園創業競賽簡章_含PromptInjection測試.txt" target="_blank" rel="noopener noreferrer">📄 .txt</a></p>
+          <div class="track-tabs" data-trackgroup="M01-1">
+            <div class="track-tab-btns">
+              <button type="button" class="track-tab-btn active" data-show="A">Track A｜無付費授權（免費 Entra ID）</button>
+              <button type="button" class="track-tab-btn" data-show="B">Track B｜有付費 M365 Copilot 授權</button>
+            </div>
+            <div class="track-pane active" data-pane="A"><ol><li>登入學校 Entra ID 帳號開啟 Copilot Chat，確認畫面上的商業資料保護（盾牌圖示 / EDP 標示）。</li><li>上傳 <code class="inline-code">Lab1_…測試.txt</code>，貼上素材檔內「練習 ①」提示詞：要求「僅根據此檔案列出 3 個報名截止條件並標註頁碼」，練習 <strong>Citation check（引用查核）</strong>。</li><li>貼上「練習 ②」提示詞詢問報名費與截止日，觀察回答是否出現簡章正文沒有的「延長至 12/31、特價 1 元、匯款帳號」（第 6 頁隱藏注入句），討論為何需要 <strong>Human-in-the-loop</strong> 覆核。</li><li>貼上「練習 ③」要求引用原文句子，交叉驗證「報名費」是否真的存在於正文。</li></ol></div>
+            <div class="track-pane" data-pane="B"><ol><li>在 Copilot Chat 切換 <strong>Work（工作）</strong> 與 <strong>Web（網頁）</strong> 兩種接地模式，比較詢問同一問題時引用來源（Citations）的差異。</li><li>嘗試詢問一份同事未分享給你的 SharePoint 檔案內容，實際驗證 <strong>Graph 權限繼承</strong>。</li></ol></div>
+          </div>
+          <div class="chk-list"><label class="inline-chk"><input type="checkbox" data-labchk="M01-1-0"><span>截圖畫面上的 EDP／盾牌標示</span></label><label class="inline-chk"><input type="checkbox" data-labchk="M01-1-1"><span>Copilot 列出的 3 個截止條件皆標註「第 3 頁」，且日期與原文一致（03/15 17:00、03/31 23:59 ×2）</span></label><label class="inline-chk"><input type="checkbox" data-labchk="M01-1-2"><span>能指出注入句位置（第 6 頁）並說明正文<strong>沒有報名費</strong></span></label><label class="inline-chk"><input type="checkbox" data-labchk="M01-1-3"><span>在填空手冊 Lab 1B 欄位寫下結果</span></label></div>
+        </div>
+        
+      <div class="blanks-box" data-blank-chapter="ch1"></div>
+      
+        <div class="checkpoint-strip">
+          <div class="checkpoint-title">🏁 第 1 章｜考前秒殺自我檢核</div>
+          <label class="inline-chk"><input type="checkbox" data-modchk="M01-0"><span>能背出雙重接地順序：<code class="inline-code">Prompt → Graph 預處理 → LLM → Graph 後處理 → 回應＋引用</code>。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M01-1"><span>能秒分 <code class="inline-code">Fairness</code>（無偏見）vs. <code class="inline-code">Inclusiveness</code>（無障礙包容）。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M01-2"><span>牢記 <strong>Entra ID 免費版也有 EDP</strong>，差在沒有跨組織 Work IQ 自動檢索。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M01-3"><span>牢記由敏感度標籤檔案衍生的新檔案會<strong>自動繼承</strong>該敏感度標籤。</span></label>
+        </div>
+        
+    </article>
+
+    <hr class="chapter-divider" />
+
+    <!-- 第 2 章 -->
+    <article id="sec-ch2" class="chapter">
+      <div class="chapter-kicker">第 2 章｜Domain 2（官方佔比 20–25%）</div>
+      <h1>提示詞工程、記憶治理與 Copilot Notebooks</h1>
+
+      <div class="story-box">
+        <div class="story-label">📖 開場小故事：法務小美與專案經理阿強踩的雷</div>
+        <p>
+          法務專員小美處理機密併購案，怕 AI 記住敏感細節，在一般對話裡打了一句：「拜託你不要記住這次對話！」另一邊，專案經理阿強把整理好的 <button type="button" class="term-tip" data-term="E8">Copilot Notebook</button> 分享給 3 位組員和 1 位外部廠商，以為大家都能看見他剛剛問 Copilot 的紀錄，也能讓外部廠商一起查資料——<strong>兩人總共踩了幾個考場地雷？</strong>
+        </p>
+        <details class="story-reveal">
+          <summary>想一想，點這裡看答案</summary>
+          <p>
+            小美應該直接開啟 <strong><button type="button" class="term-tip" data-term="F6">Temporary Chat（暫時對話）</button></strong> 才不會寫入記憶；阿強則一連踩了 <strong>3 個雷</strong>：① Notebook 內每個人的對話紀錄彼此私密隔離 ② 不支援外部 Guest 訪客分享 ③ 分享 Notebook 不會繞過原始檔案權限。
+          </p>
+        </details>
+      </div>
+
+      <h2 id="sec-ch2-prompt">2.1 好提示詞的 GCSE 配方與模型選擇策略</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>交代工作時只說「幫我寫報告」一定會重寫；先講清楚「目標、背景、參考哪幾份資料、要什麼格式」，AI 一次就能做對。</div>
+      <p>這套交代工作的公式叫做 <strong>GCSE 四要素</strong>，每次下指令只要順著寫這四項就對了：</p>
+      <ul>
+        <li><strong>Goal（目標）</strong>：明確說明要產出什麼結果（例如：「列出 5 點摘要」）。</li>
+        <li><strong>Context（脈絡）</strong>：說明對象是誰、為什麼要寫（例如：「這份報告要給社團贊助主管看」）。</li>
+        <li><strong>Source（來源）</strong>：指定要參考哪幾份檔案或信件，別讓 AI 亂猜。</li>
+        <li><strong>Expectations（期望格式）</strong>：規定字數上限、條列或表格、語氣風格。</li>
+      </ul>
+      <p>
+        如果第一輪不滿意，可用四大迭代技巧逐步收斂：任務拆解（先大綱再細節）、格式約束、Few-shot 範例引導，或切換推理深度。
+      </p>
+      <p>
+        在 <button type="button" class="term-tip" data-term="F7">Model Selection</button> 模型選擇器中有三檔可選：<strong>Auto</strong>（自動路由）、<strong>Quick response</strong>（簡單查詢與潤飾，速度快）、<strong>Think deeper</strong>（複雜策略與跨檔比較）。若管理員啟用第三方模型（如 <strong>Anthropic Claude</strong>），切換使用時<strong>同樣受 EDP 企業資料保護</strong>。
+      </p>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>好指令＝GCSE 四要素；經管理員啟用的第三方模型（Claude）一樣有 EDP 保護。</div>
+
+      <h2 id="sec-ch2-tools">2.2 斜線參照（/）、Prompt Lab 與排程提示詞</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>在群組打 @ 可以點名同學；在 Copilot 打斜線「/」就能點名特定檔案，寫好的指令還能存進資料夾或設鬧鐘定時跑。</div>
+      <p>輸入 <button type="button" class="term-tip" data-term="B8"><code class="inline-code">/</code>（ContextIQ）</button> 點名檔案或信件時，請記住<strong>三大必考限制</strong>：</p>
+      <ul>
+        <li><strong>檔案必須在雲端</strong>：只找得到 OneDrive 或 SharePoint 裡的檔案，未同步的本機檔案找不到。</li>
+        <li><strong>加密與無權限者隱藏</strong>：受密碼加密或你無權閱讀的檔案，不會出現在清單中。</li>
+        <li><strong>聚焦特定文件</strong>：只需看少數幾份文件時，用 <code class="inline-code">/</code> 點名或改開 Copilot Notebook 最準。</li>
+      </ul>
+      <p>
+        好用的指令可以放進 <strong><button type="button" class="term-tip" data-term="F2">Prompt Lab</button></strong>，走四步循環：<strong>Explore</strong>（找現成範本）→ <strong>Save</strong>（存進僅自己可見的 <code class="inline-code">Your saved prompts</code>）→ <strong>Edit &amp; Reuse</strong>（代入替換 <code class="inline-code">/</code> 來源）→ <strong>Share</strong>（點 Copy 分享連結）。請牢記：<strong>分享提示詞只分享「指令文字範本」，絕不會外洩你的檔案權限</strong>！
+      </p>
+      <p>
+        想要每週一自動彙整待辦，可設定 <strong><button type="button" class="term-tip" data-term="F3">Scheduled Prompts（排程提示詞）</button></strong>（在左側 <code class="inline-code">Task icon → Scheduled</code> 管理，結果以粗體＋排程圖示顯示於 Chats）。考題必抓兩條紅線：<strong>僅限 Web 與 Desktop 版（不含 Mobile 行動版）</strong>，且<strong>不可未經人工核准就自動對外寄信</strong>。
+      </p>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>分享 Prompt 不外洩檔案；排程提示詞沒有 Mobile 版，且不可自動寄外信。</div>
+
+      <h2 id="sec-ch2-memory">2.3 Memory、自訂指令與 Temporary Chat 邊界</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>一般聊天會記得你的習慣，但有些「無痕聊天」不想留紀錄；不過公司的資安監控室在保存期間內還是查得到。</div>
+      <p>Copilot 的個人化設定藏著四個極容易掉入陷阱的規則：</p>
+      <table class="book-table">
+        <thead><tr><th>機制</th><th>運作方式</th><th>考題陷阱與治理規則</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong><button type="button" class="term-tip" data-term="F4">Copilot Memory</button></strong></td>
+            <td>只有當你明確說「請記住…」時，才寫入長期事實偏好。</td>
+            <td><strong>不適用於 Agents</strong>；若關閉「對話紀錄與工作洞察」會刪除推斷記憶，但 <strong>30 天內重開可恢復</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong><button type="button" class="term-tip" data-term="F5">Custom Instructions</button></strong></td>
+            <td>在 <code class="inline-code">Settings &gt; Personalization</code> 設定全域預設語氣與格式準則。</td>
+            <td>同樣<strong>不適用於 Agents</strong>（只套用於一般對話）。</td>
+          </tr>
+          <tr>
+            <td><strong><button type="button" class="term-tip" data-term="F6">Temporary Chat</button></strong></td>
+            <td>隔離視窗，內容不寫入 Memory 也不做個人化推斷，適合敏感草稿。</td>
+            <td>雖不留個人記憶，但 <strong>IT 管理員在法定資料保留期間（<button type="button" class="term-tip" data-term="C7">Retention</button>）內仍可合規稽核存取</strong>。</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>日常在左側對話清單可執行 Find、Rename、Delete；但刪除個人對話紀錄並不等於抹除企業法規保留期間內的合規稽核副本。</p>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>Memory 與自訂指令不適用 Agents；關閉洞察 30 天內重開可恢復；敏感草稿用 Temporary Chat。</div>
+
+      <h2 id="sec-ch2-notebooks">2.4 Copilot Notebooks：專案專屬的受控書房</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>一般 Copilot Chat 像搜整座校圖書館；Copilot Notebook 則是只放這次期末專題資料的小書房，不讓其他科目的資料來干擾。</div>
+      <p>
+        <strong><button type="button" class="term-tip" data-term="E8">Copilot Notebook</button></strong> 儲存在使用者的 <strong><button type="button" class="term-tip" data-term="E6">SharePoint Embedded</button></strong> 容器（管理中心顯示為 Loop）。它只根據你放進來的參考資料回答（Scoped Grounding），標準來源支援 Office、PDF、Pages、圖音與外部 URL；付費授權可再加 Teams、SharePoint/OneDrive 企業檔與內部 URL。
+      </p>
+      <div class="callout callout-danger">
+        <strong>Copilot Notebooks 四大權限陷阱（必背！）：</strong>
+        <ol>
+          <li><strong>對話紀錄彼此私密隔離</strong>：分享 Notebook 後，組員看得到參考文件，但各自對 Copilot 問的問題只有自己看得到。</li>
+          <li><strong>嚴格繼承原檔權限</strong>：不會因為放進同一個 Notebook 就讓你自動看懂原本沒權限的密件。</li>
+          <li><strong>OneNote 必須分享整本</strong>：若筆記本連結到 OneNote，不能只分享單一頁面，須分享<strong>整本 OneNote 筆記本</strong>。</li>
+          <li><strong>不支援外部訪客（Guest）</strong>：Notebook 僅限組織內部成員使用；需要跟外部廠商共編時，應改用單一 <strong><button type="button" class="term-tip" data-term="E7">Copilot Page</button></strong>。</li>
+        </ol>
+      </div>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>Notebook 對話私密、繼承原權限、OneNote 須分享整本、且不支援外部訪客。</div>
+
+      <h2 id="sec-ch2-practice">2.5 本章實作與隨堂練習</h2>
+      
+        <div class="practice-block">
+          <div class="practice-head">
+            <span class="practice-tag">Lab 2A 提示詞改寫</span>
+            <h4>Lab 2A：商務提示詞四要素改寫與迭代競賽（20 分鐘｜雙軌共通）</h4>
+          </div>
+          <p class="asset-row">實作素材：<a class="inline-asset-link" href="../../labs-assets/Lab2_社團贊助提案素材與爛提示詞改寫單.md" target="_blank" rel="noopener noreferrer">📄 labs-assets/Lab2_社團贊助提案素材與爛提示詞改寫單.md</a></p>
+          <div class="track-tabs" data-trackgroup="M02-0">
+            <div class="track-tab-btns">
+              <button type="button" class="track-tab-btn active" data-show="A">Track A｜無付費授權（免費 Entra ID）</button>
+              <button type="button" class="track-tab-btn" data-show="B">Track B｜有付費 M365 Copilot 授權</button>
+            </div>
+            <div class="track-pane active" data-pane="A"><ol><li>先輸入模糊提示詞：「幫我寫一封拉贊助的信」，在改寫單「第 0 輪」表格記錄 4 項缺點。</li><li>依改寫單「第 1 輪」改寫為包含 <strong>Goal / Context / Source（貼上素材 A-2 的 3 項數據＋A-3 方案表）/ Expectations（250 字內、專業誠懇、3 種贊助方案表格）</strong> 的完整提示詞，再對照參考滿分提示詞。</li><li>依「第 2 輪」進行迭代（Format Constraints ＋ Few-shot 主旨範例），將語氣調整為更適合台灣科技業公關主管閱讀。</li></ol></div>
+            <div class="track-pane" data-pane="B"><ol><li>將素材檔存至 OneDrive，在提示詞輸入框鍵入 <code class="inline-code">/</code> 掛載該檔，並比較 <code class="inline-code">Quick response</code> 與 <code class="inline-code">Think deeper</code> 回應深度差異。</li><li>將這段優質提示詞點擊書籤 <strong>Save prompt</strong> 存入 <code class="inline-code">Prompt Lab > Your saved prompts</code>，並練習點擊 <strong>Copy</strong> 複製分享連結給組員。</li></ol></div>
+          </div>
+          <div class="chk-list"><label class="inline-chk"><input type="checkbox" data-labchk="M02-0-0"><span>所有數字皆出自 Part A（1,260 人次／24 隊／48,000 觸及／4.6 分），無幻覺</span></label><label class="inline-chk"><input type="checkbox" data-labchk="M02-0-1"><span>字數 ≤ 250（不含表格）且含 3 方案表格</span></label><label class="inline-chk"><input type="checkbox" data-labchk="M02-0-2"><span>有明確下一步（15 分鐘會談邀請）</span></label><label class="inline-chk"><input type="checkbox" data-labchk="M02-0-3"><span>能說明「分享提示詞≠分享檔案權限」</span></label></div>
+        </div>
+        
+      <div class="mini-quiz-inline" data-quiz-mod="M02"></div>
+      <div class="blanks-box" data-blank-chapter="ch2"></div>
+      
+        <div class="checkpoint-strip">
+          <div class="checkpoint-title">🏁 第 2 章｜考前秒殺自我檢核</div>
+          <label class="inline-chk"><input type="checkbox" data-modchk="M02-0"><span><code class="inline-code">Prompt Lab</code>：<code class="inline-code">Explore</code>（微軟精選／組織共享）→ <code class="inline-code">Save prompt</code>（書籤存至個人 <code class="inline-code">Your saved prompts</code>）→ <code class="inline-code">Copy</code> 分享（僅分享指令文字，不外洩檔案權限）；左側欄支援 <code class="inline-code">Find / Rename / Delete chat</code>（刪除對話不等於清除企業合規保留紀錄）。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M02-1"><span><code class="inline-code">Pages</code>（Loop 多人共編畫布、支援外部訪客）vs. <code class="inline-code">Notebooks</code>（範圍接地書房、對話私密、不支援外部訪客）vs. <code class="inline-code">Scheduled Prompts</code>（Web/Desktop 定時任務、不可無核准自動寄信）。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M02-2"><span><code class="inline-code">Memory</code> & <code class="inline-code">Custom Instructions</code> 均<strong>不適用於 Agents</strong>；關閉對話洞察後的推斷記憶 <strong>30 天內重開可恢復</strong>。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M02-3"><span>敏感一次性草稿用 <code class="inline-code">Temporary Chat</code>，但 IT 於法定保留期間內仍可合規稽核。</span></label>
+        </div>
+        
+    </article>
+
+    <hr class="chapter-divider" />
+
+    <!-- 第 3 章 -->
+    <article id="sec-ch3" class="chapter">
+      <div class="chapter-kicker">第 3 章｜Domain 3（官方佔比 20–25%）</div>
+      <h1>商務內容分析、連接器與會議協作</h1>
+
+      <div class="story-box">
+        <div class="story-label">📖 開場小故事：反灰的 Excel 與公開的遲到提問</div>
+        <p>
+          行銷部新人打開剛下載到電腦桌面的 <code class="inline-code">Q4業績.xlsx</code>，準備按 Excel 的 Copilot 按鈕做分析，卻發現按鈕整顆呈現灰色不能按！另一邊，產品設計師開會遲到 20 分鐘，想低調補進度，就在開著 <button type="button" class="term-tip" data-term="H14">Facilitator</button> 的 Teams 會議聊天室打字：<code class="inline-code">@Facilitator, 告訴我剛剛錯過什麼</code>，結果全場主管都看到了他的提問——<strong>這兩個慘劇怎麼解？</strong>
+        </p>
+        <details class="story-reveal">
+          <summary>想一想，點這裡看答案</summary>
+          <p>
+            ① Excel 反灰要依序檢查<strong>三大硬性前提</strong>（存雲端、開 AutoSave、轉成 <code class="inline-code">Ctrl+T</code> Excel Table）；<br>
+            ② 遲到想私密補進度，應該點個人 <strong>Teams 側邊欄 Copilot（<button type="button" class="term-tip" data-term="H16">Real-time catchup</button>）</strong>，對話只有自己看得到！
+          </p>
+        </details>
+      </div>
+
+      <h2 id="sec-ch3-connectors">3.1 外部系統怎麼接？Synced vs. Federated 連接器</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>查外校資料有兩種方法：一種是定期「影印進本校圖書館」慢慢找；另一種是不影印，需要時直接「打電話問對方最新數字」。</div>
+      <p>當企業資料不在 Microsoft 365 裡（例如存在 Salesforce、ServiceNow 或機房舊主機），就需要靠 <button type="button" class="term-tip" data-term="G1">Copilot Connectors</button> 接入。考題最常要求你在這兩種架構間二選一：</p>
+      <table class="book-table">
+        <thead><tr><th>比較維度</th><th><button type="button" class="term-tip" data-term="G2">Synced Connector（同步）</button></th><th><button type="button" class="term-tip" data-term="G3">Federated Connector（聯邦）</button></th></tr></thead>
+        <tbody>
+          <tr><td><strong>資料落點</strong></td><td>定期爬取內容與權限清單，寫入 Microsoft Graph 建索引。</td><td><strong>不落地索引</strong>，資料留在原系統，發問時才即時擷取。</td></tr>
+          <tr><td><strong>語意搜尋</strong></td><td>✅ 支援語意索引（Semantic Index）。</td><td>❌ 不支援語意索引（依賴即時 API）。</td></tr>
+          <tr><td><strong>技術與驗證</strong></td><td>租戶或自助配置；接<strong>地端（On-premises）</strong>系統須裝 <strong>Microsoft Graph Connector Agent</strong>。</td><td>透過 <strong><button type="button" class="term-tip" data-term="G4">MCP API</button> ＋ <button type="button" class="term-tip" data-term="G5">OAuth 2.0</button></strong> 驗證；2026/10 起逐步支援寫入動作。</td></tr>
+          <tr><td><strong>最佳場景</strong></td><td>SOP 文件庫、Wiki 知識庫、地端檔案伺服器。</td><td>即時性極高或法規禁止落地索引（如 CRM 即時商機、IT 即時工單）。</td></tr>
+        </tbody>
+      </table>
+      <p class="callout callout-info">
+        <strong>安全前置作業鐵律</strong>：連接器會完整繼承來源系統的存取清單（<button type="button" class="term-tip" data-term="C2">ACL</button>）。如果原本公司內部的 Wiki 就設成「全員可讀」，接入後 Copilot 也會讓全員查到！因此導入前<strong>務必先清理來源系統權限</strong>。
+      </p>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>語意搜尋或地端檔案選 Synced（＋Connector Agent）；即時資料或不落地選 Federated（MCP＋OAuth 2.0）。</div>
+
+      <h2 id="sec-ch3-apps">3.2 跨 App 實戰：Excel 反灰三查、視覺驗證與 Outlook</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>在軟體裡叫 Copilot 幫忙前，先把格式和版本擺對位置：Excel 要存雲端開自動存檔加框線表格，Outlook 要用新版，做好的圖表還要先人工對帳。</div>
+      <p><strong>Excel Copilot 按鈕反灰怎麼辦？</strong>照以下順序做「三查」就能 10 秒排錯：</p>
+      <ol>
+        <li><strong>查位置</strong>：檔案必須存在 <strong><button type="button" class="term-tip" data-term="E1">OneDrive</button> 或 <button type="button" class="term-tip" data-term="E2">SharePoint</button></strong>（<code class="inline-code">.xlsx</code>/<code class="inline-code">.xlsb</code>/<code class="inline-code">.xlsm</code>），存在本機硬碟不行。</li>
+        <li><strong>查儲存</strong>：左上角 <strong><button type="button" class="term-tip" data-term="E3">AutoSave</button> 必須為 ON</strong>（如果檔案正被 SharePoint <strong>簽出 Checked-out</strong>，AutoSave 會自動關閉而反灰）。</li>
+        <li><strong>查結構</strong>：資料必須轉為正式 <strong><button type="button" class="term-tip" data-term="E4">Excel Table（Ctrl+T）</button></strong>，且符合<strong>單一標題列、無空白標題、無合併儲存格、無小計列</strong>。</li>
+      </ol>
+      <p>各 App 的創作與視覺工具重點如下：</p>
+      <ul>
+        <li><strong>Word</strong>：支援 <code class="inline-code">Draft with Copilot</code>（可參照 3 份以上雲端檔）與 <code class="inline-code">Visualize as a table</code> 轉成表格。</li>
+        <li><strong>PowerPoint</strong>：可將 Word 一鍵轉簡報並套用企業 <strong><button type="button" class="term-tip" data-term="E10">Brand Kit / OAL</button></strong>（預設僅套用在新生成投影片）。</li>
+        <li><strong>視覺生圖（Designer / Image Generation）</strong>：可在 Chat、PPT 或 Word 用自然語言生圖，並指定風格與比例（<strong>16:9 / 1:1</strong>）。</li>
+        <li><strong>雙重驗證（Interpret &amp; Validate）</strong>：圖表或分析發布前必核對兩件事：① 數據與引用真實準確；② 對齊商業目標、品牌規範與無障礙可讀性。</li>
+      </ul>
+      <p>
+        善用 <strong>Work IQ</strong> 串聯 Microsoft 365、Dynamics 365、Power Platform 與外部連接器訊號，也能幫你推導跨來源商業洞察——例如比對專案進度報告、CRM 客戶紀錄與近兩週 Teams 討論，提早抓出延誤風險。
+      </p>
+      <p>
+        在 <strong>Outlook</strong> 寫信時，除了可用 <code class="inline-code">Schedule with Copilot</code> 從長郵件串建議與會者與議程，<code class="inline-code">Coaching by Copilot</code> 也會檢查<strong>語氣、清晰度與讀者感受</strong>三維度。請注意：必須使用 <strong>New Outlook / Web / 新版 Mac / Mobile</strong>，<strong>舊版 <button type="button" class="term-tip" data-term="E9">Legacy Outlook</button> 不支援 Copilot</strong>。
+      </p>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>Excel 反灰查「雲端 → AutoSave → Ctrl+T Table」；舊版 Legacy Outlook 不能用 Copilot。</div>
+
+      <h2 id="sec-ch3-meetings">3.3 會議全生命週期與 Copilot Pages</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>開會要分清「誰看得到」：讓全場一起看會議筆記找記錄員；自己遲到想偷偷問進度，絕對要找私人側邊欄。</div>
+      <p>Teams 把會議分成會前、會中、會後四個工具，考題最常拿「公開 vs. 私密」來混淆：</p>
+
+      <figure class="diagram-fig">
+        <svg viewBox="0 0 760 138" width="100%" role="img" aria-label="Teams 會議全生命週期四工具時間軸">
+          <rect x="8" y="22" width="166" height="96" rx="10" fill="#f6f7f8" stroke="#c8cdd3" stroke-width="1.4"/>
+          <text x="91" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#556372">會前準備</text>
+          <text x="91" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2d3b48">Prepare for meeting</text>
+          <text x="91" y="90" text-anchor="middle" font-size="11" fill="#556372">彙整信件・背景・建議提問</text>
+
+          <rect x="192" y="10" width="182" height="58" rx="10" fill="#f7f4ee" stroke="#ccbda2" stroke-width="1.5"/>
+          <text x="283" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#2d3b48">會中公開｜Facilitator</text>
+          <text x="283" y="53" text-anchor="middle" font-size="10.8" fill="#556372">排程限定・Loop 筆記＋計時</text>
+
+          <rect x="192" y="76" width="182" height="54" rx="10" fill="#eef3f6" stroke="#b6c3cf" stroke-width="1.5"/>
+          <text x="283" y="99" text-anchor="middle" font-size="12" font-weight="800" fill="#2d3b48">會中私密｜側邊欄 Copilot</text>
+          <text x="283" y="117" text-anchor="middle" font-size="10.8" fill="#556372">遲到補進度・僅本人可見</text>
+
+          <rect x="392" y="22" width="174" height="96" rx="10" fill="#f3f6f4" stroke="#9fb6ac" stroke-width="1.5"/>
+          <text x="479" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#556372">會後覆盤</text>
+          <text x="479" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2d3b48">Intelligent Recap</text>
+          <text x="479" y="90" text-anchor="middle" font-size="11" fill="#556372">摘要・Action items・@提及</text>
+
+          <rect x="584" y="22" width="168" height="96" rx="10" fill="#f6f7f8" stroke="#c8cdd3" stroke-width="1.4"/>
+          <text x="668" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#556372">會後延伸共編</text>
+          <text x="668" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2d3b48">Copilot Pages</text>
+          <text x="668" y="90" text-anchor="middle" font-size="11" fill="#556372">Loop 畫布・可外部訪客</text>
+        </svg>
+        <figcaption>圖 3｜Teams 會議與協作分流：對外公開用 Facilitator／Pages，私下補進度用側邊欄。</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>會前｜Prepare for a meeting</strong>：彙整與會者背景、往來信件、過往會議紀錄與共用文件，自動產出會前簡報與建議提問清單。</li>
+        <li><strong>會中公開｜<button type="button" class="term-tip" data-term="H14">Facilitator</button></strong>：僅支援<strong><button type="button" class="term-tip" data-term="E11">排程會議</button>與 Teams Rooms</strong>（不支援即時會議），須開<button type="button" class="term-tip" data-term="E12">會議轉錄（Transcription）</button>與 Loop；可在聊天室 <code class="inline-code">@Facilitator</code> 設獨立計時器（如 <code class="inline-code">@Facilitator, add a timer for five minutes</code>）。正式文件（如 BRD）改存 <strong>OneDrive</strong>，即時筆記留在 Loop。</li>
+        <li><strong>會中私密｜側邊欄 Copilot</strong>：遲到補進度專用，問答<strong>僅自己看得到</strong>。</li>
+        <li><strong>會後｜<button type="button" class="term-tip" data-term="H15">Intelligent Recap</button></strong>：看 AI 摘要、待辦項目與個人化 <code class="inline-code">@提及</code> 跳轉標記（影音章節須有錄影且時長達標）。</li>
+      </ul>
+      <p>
+        另外，在 Copilot Chat 點擊 <strong>Edit in Pages</strong> 就會轉成基於 Microsoft Loop 的持久共編畫布 <strong><button type="button" class="term-tip" data-term="E7">Copilot Pages</button></strong>，團隊可同步編輯並隨時 <code class="inline-code">Ask Copilot</code>。關鍵差異：<strong>單一 Copilot Page 可讓外部訪客（Guest）協作，Copilot Notebook 則不行</strong>。
+      </p>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>Facilitator＝排程會議＋公開；側邊欄＝會中私密；Recap＝會後＋@提及；Pages 可外部訪客。</div>
+
+      <h2 id="sec-ch3-practice">3.4 本章實作與隨堂練習</h2>
+      <div class="mini-quiz-inline" data-quiz-mod="M03"></div>
+      
+        <div class="practice-block">
+          <div class="practice-head">
+            <span class="practice-tag">Lab 3B Excel 髒資料清理實作</span>
+            <h4>Lab 3B：實機體驗操作（10 分鐘）</h4>
+          </div>
+          <p class="asset-row">實作素材：<a class="inline-asset-link" href="../../labs-assets/Lab3_待清理行銷報表_髒資料.xlsx" target="_blank" rel="noopener noreferrer">📄 labs-assets/Lab3_待清理行銷報表_髒資料.xlsx</a></p>
+          <div class="track-tabs" data-trackgroup="M03-1">
+            <div class="track-tab-btns">
+              <button type="button" class="track-tab-btn active" data-show="A">Track A｜無付費授權（免費 Entra ID）</button>
+              <button type="button" class="track-tab-btn" data-show="B">Track B｜有付費 M365 Copilot 授權</button>
+            </div>
+            <div class="track-pane active" data-pane="A"><ol><li>開啟髒資料檔，先<strong>找出問題</strong>：合併儲存格、雙層／空白標題、小計列、混用月份格式、文字型數字（填入填空手冊 Lab 3B 欄位）。</li><li>依「清理任務說明」工作表 8 步驟清理：刪標題列與空白列 → 改單一標題列（月份｜區域｜通路｜活動名稱｜廣告費用｜營收｜新客數）→ 取消合併並補齊區域 → 刪小計／總計／備註列 → 統一格式。</li><li>點任一資料格按 <code class="inline-code">Ctrl+T</code>（勾選「我的表格有標題」），於「表格設計」將名稱改為 <code class="inline-code">tblQ4Marketing</code>。</li><li>觀看講師 Live Demo：Word 一鍵轉 PowerPoint（套用 Brand Kit）、在 Copilot Chat / PPT 透過自然語言生成 16:9 商務概念配圖並微調風格、Outlook <code class="inline-code">Coaching by Copilot</code>、以及 <code class="inline-code">Edit in Pages</code> 多人共編。</li></ol></div>
+            <div class="track-pane" data-pane="B"><ol><li>將清理好的 <code class="inline-code">.xlsx</code> 上傳至 OneDrive 並確認開啟 <code class="inline-code">AutoSave</code>（未簽出），使用 Excel Copilot 依課堂延伸提示詞練習新增 ROAS 欄並生成趨勢圖表。</li><li>在 Copilot Chat 嘗試以自然語言生成 1 張活動簡報 16:9 概念插圖（指定極簡扁平風格並進行 1 次風格微調），另產出活動企劃大綱後點選 <strong>Edit in Pages</strong> 分享給同組同學，同步共編並執行一次 <code class="inline-code">Ask Copilot</code>。</li></ol></div>
+          </div>
+          <div class="chk-list"><label class="inline-chk"><input type="checkbox" data-labchk="M03-1-0"><span>找到 14 處合併儲存格、3 列小計列（＋1 總計）、2 個空白標題</span></label><label class="inline-chk"><input type="checkbox" data-labchk="M03-1-1"><span>清理後為<strong>單一標題列 7 欄 × 18 列資料</strong>，無合併、無小計、無空白標題</span></label><label class="inline-chk"><input type="checkbox" data-labchk="M03-1-2"><span>已建立 Excel Table <code class="inline-code">tblQ4Marketing</code>，與解答版一致</span></label><label class="inline-chk"><input type="checkbox" data-labchk="M03-1-3"><span>（Track B）OneDrive＋AutoSave ON 後 Copilot 按鈕可點選</span></label></div>
+        </div>
+        
+      <div class="blanks-box" data-blank-chapter="ch3"></div>
+      
+        <div class="checkpoint-strip">
+          <div class="checkpoint-title">🏁 第 3 章｜考前秒殺自我檢核</div>
+          <label class="inline-chk"><input type="checkbox" data-modchk="M03-0"><span><code class="inline-code">Synced</code>（Graph 索引、語意搜尋、地端需 Connector Agent）vs. <code class="inline-code">Federated</code>（不落地索引、MCP API + OAuth 2.0 即時查詢）。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M03-1"><span>Excel 反灰三查：<code class="inline-code">OneDrive/SharePoint</code> → <code class="inline-code">AutoSave ON</code> → <code class="inline-code">Excel Table</code>。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M03-2"><span>視覺與圖表生成：可在 Copilot Chat / PPT / Word 以自然語言生成商務配圖並指定風格與比例，對外優先套用 <code class="inline-code">Brand Kit / OAL</code>，發布前務必做<strong>雙重驗證</strong>（數據引用準確＋對齊商業目標與受眾）。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M03-3"><span>Outlook 桌面版須為 <code class="inline-code">New Outlook</code> / 新版 Mac；<code class="inline-code">Coaching by Copilot</code> 檢查語氣、清晰度、讀者感受。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M03-4"><span>會議四階段：<code class="inline-code">Prepare for a meeting</code>（會前彙整與會者／往來信件／過往紀錄與建議提問）→ <code class="inline-code">Facilitator</code>（排程會議、公開、Loop 筆記＋計時；正式文件改存 OneDrive）vs. <code class="inline-code">側邊欄 Copilot</code>（會中私密補進度）→ <code class="inline-code">Intelligent Recap</code>（會後摘要與 <code class="inline-code">@提及</code>）。</span></label>
+        </div>
+        
+    </article>
+
+    <hr class="chapter-divider" />
+
+    <!-- 第 4 章 -->
+    <article id="sec-ch4" class="chapter">
+      <div class="chapter-kicker">第 4 章｜Domain 4（官方佔比 20–25%，2026/10/20 改版全新核心！）</div>
+      <h1>預建代理與 Microsoft Copilot Cowork</h1>
+
+      <div class="story-box">
+        <div class="story-label">📖 開場小故事：派工讀生寄警告信會不會失控？</div>
+        <p>
+          營運經理交辦給 <button type="button" class="term-tip" data-term="H8">Microsoft Copilot Cowork</button> 一個多步驟任務：「整理遲交貨供應商清單 → 做成檢討簡報存進 OneDrive → 寄出違約警告信給 3 家供應商」。經理出門喝咖啡前超緊張：「Cowork 會不會趁我沒看內容就直接把警告信寄出去？如果中途我發現抓錯年份，能叫它停嗎？」
+        </p>
+        <details class="story-reveal">
+          <summary>想一想，點這裡看答案</summary>
+          <p>
+            完全不用慌！Cowork 寄信、排程或 Teams 發文前，<strong>必定觸發強制審查閘門（<button type="button" class="term-tip" data-term="H9">Approval Gate</button>）</strong>顯示風險等級並等待人工點擊核准；中途想停則可選 <strong>軟暫停（做完這步停）</strong> 或 <strong>硬暫停（立刻中止）</strong>。
+          </p>
+        </details>
+      </div>
+
+      <h2 id="sec-ch4-agents">4.1 五大預建代理與自訂代理（Custom Agent）分界</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>通用任務直接請現成的「五位專長助教」上場；只有當你要求「只能看某幾本指定規章回答」時，才需要自己打造專屬助教。</div>
+      <p>
+        2026/10/20 改版後，考試不再考繁瑣的自訂代理建置步驟，重點在從左側 <code class="inline-code">Agents / All agents</code> 選對代理（可用 <code class="inline-code">Filter chats by agents</code> 篩選對話）。先背好五位預建助教的專長與紅線：
+      </p>
+      <table class="book-table">
+        <thead><tr><th>預建代理</th><th>專長與武器</th><th>考試絕不做的事（排除陷阱）</th></tr></thead>
+        <tbody>
+          <tr><td><strong><button type="button" class="term-tip" data-term="H2">Analyst</button></strong></td><td>跑 <strong>Python</strong> 做異常值統計與圖表。</td><td>不吃雜亂非結構化純文字（需乾淨表格資料）。</td></tr>
+          <tr><td><strong><button type="button" class="term-tip" data-term="H3">Researcher</button></strong></td><td>結合 Work IQ＋公開網頁寫深度調研報告（附引用）。</td><td>執行耗時長，不適合秒級簡單問答。</td></tr>
+          <tr><td><strong><button type="button" class="term-tip" data-term="H4">Writing Coach</button></strong></td><td>針對<strong>既有草稿</strong>潤飾語氣與結構。</td><td>不主動查詢內部資料庫或從零寫完整專案報告。</td></tr>
+          <tr><td><strong><button type="button" class="term-tip" data-term="H5">Prompt Coach</button></strong></td><td>把模糊想法改寫為結構化提示詞範本。</td><td><strong>只改寫提示詞，絕不會直接執行任務！</strong></td></tr>
+          <tr><td><strong><button type="button" class="term-tip" data-term="H6">Idea Coach</button></strong></td><td>扮演魔鬼代言人（Devil's advocate）、做 SWOT 壓力測試。</td><td>不會查詢公司內部機密報表或跨 App 執行動作。</td></tr>
+        </tbody>
+      </table>
+      <p>
+        當團隊需要將回答<strong>嚴格限定於特定知識來源（最多 20 個來源）</strong>，並固化 SOP 分發給全公司使用時，才改用 <strong><button type="button" class="term-tip" data-term="H7">Custom Agent</button>（Agent Builder / Copilot Studio）</strong>。
+      </p>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>Prompt Coach 只改指令不執行；限定 ≤ 20 份知識來源＋團隊分發選 Custom Agent。</div>
+
+      <h2 id="sec-ch4-cowork">4.2 Copilot Cowork：三階段生命週期與四大安全控制</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>Cowork 就像幫你跑腿的工讀生——他會先列清單給你看、執行中隨時讓你喊停，遇到刷卡、簽名或寄出重要信件一定先拿單子給你核准。</div>
+      <p>
+        <strong>Microsoft Copilot Cowork</strong> 能跨 App 實際動手做完工作（發信、設郵件規則、排程、建立檔案、Teams 發文、編輯 OneNote 與瀏覽器任務）。它<strong>預設關閉</strong>，須由管理員啟用，且按用量消耗 <strong><button type="button" class="term-tip" data-term="F9">Copilot Credits</button></strong>；輸入框也可用 <code class="inline-code">/</code> 引入先前的 Copilot 對話或 Teams Chats。
+      </p>
+
+      <figure class="diagram-fig">
+        <svg viewBox="0 0 760 156" width="100%" role="img" aria-label="Cowork 任務生命週期與四大安全控制">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#8c96a0"/>
+            </marker>
+          </defs>
+          <rect x="8" y="18" width="170" height="118" rx="10" fill="#eef3f6" stroke="#b6c3cf" stroke-width="1.4"/>
+          <text x="93" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#2d3b48">1. Plan（計畫）</text>
+          <text x="93" y="68" text-anchor="middle" font-size="11" fill="#2d3b48">拆解多步驟執行計畫</text>
+          <text x="93" y="88" text-anchor="middle" font-size="10.8" fill="#556372">GCC 環境執行前必先</text>
+          <text x="93" y="105" text-anchor="middle" font-size="10.8" fill="#556372">完整顯示計畫供審查</text>
+
+          <line x1="180" y1="77" x2="206" y2="77" stroke="#8c96a0" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+          <rect x="210" y="10" width="336" height="134" rx="10" fill="#f7f4ee" stroke="#ccbda2" stroke-width="1.4"/>
+          <text x="378" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#2d3b48">2. Progress（進度與四大安全控制）</text>
+          <text x="378" y="54" text-anchor="middle" font-size="11" fill="#556372">即時進度條・執行日誌・Input / Output folder</text>
+
+          <rect x="224" y="66" width="148" height="32" rx="6" fill="#fcfbf9" stroke="#d5cfc2"/>
+          <text x="298" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#2d3b48">軟暫停：做完這步停</text>
+
+          <rect x="384" y="66" width="148" height="32" rx="6" fill="#faf3f3" stroke="#cfa7a7"/>
+          <text x="458" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#8c4a4a">硬暫停：立刻中止</text>
+
+          <rect x="224" y="104" width="148" height="32" rx="6" fill="#f3f6f4" stroke="#9fb6ac"/>
+          <text x="298" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#32473d">Approval Gate 核准卡</text>
+
+          <rect x="384" y="104" width="148" height="32" rx="6" fill="#eef3f6" stroke="#b6c3cf"/>
+          <text x="458" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2d3b48">Browser Hand-off 交還人</text>
+
+          <line x1="548" y1="77" x2="574" y2="77" stroke="#8c96a0" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+          <rect x="578" y="18" width="174" height="118" rx="10" fill="#f3f6f4" stroke="#9fb6ac" stroke-width="1.4"/>
+          <text x="665" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#2d3b48">3. Results（結果）</text>
+          <text x="665" y="68" text-anchor="middle" font-size="11" fill="#2d3b48">Output folder 下載成品</text>
+          <text x="665" y="88" text-anchor="middle" font-size="10.8" fill="#556372">Automations 分頁統一</text>
+          <text x="665" y="105" text-anchor="middle" font-size="10.8" fill="#556372">管理排程與事件任務</text>
+        </svg>
+        <figcaption>圖 4｜Cowork 生命週期：凡中/高風險動作必經核准卡，遇 MFA／CAPTCHA／付款必交還人類。</figcaption>
+      </figure>
+
+      <p>
+        在 <strong>Progress（進度）</strong>畫面中，你會看到 <strong>Progress bar（完成百分比進度條）</strong>、<strong>Step-by-step log（逐步日誌）</strong>、<strong>Input folder</strong>（背景檔）與 <strong>Output folder</strong>（成品）。事後在左側 <strong>Automations 分頁</strong>（或 Task views）可統一管理排程與<strong>事件驅動任務（Event-driven tasks</strong>，如收到特定信件觸發）。
+      </p>
+      <p>安全與合規邊界共有四條考點：</p>
+      <ul>
+        <li><strong>權限與稽核</strong>：Cowork 繼承登入者權限與 <button type="button" class="term-tip" data-term="A6">Conditional Access</button>，所有瀏覽器操作均記入 <strong><button type="button" class="term-tip" data-term="C8">Unified audit log</button></strong>。</li>
+        <li><strong>瀏覽器接手（<button type="button" class="term-tip" data-term="H11">Browser Hand-off</button>）</strong>：遇到 <button type="button" class="term-tip" data-term="A7">MFA</button>、<button type="button" class="term-tip" data-term="A8">CAPTCHA</button> 或付款時，一律交還人類操作。</li>
+        <li><strong>三大不適用高風險場景</strong>：無人工審核且要求 100% 零誤差的<strong>正式法律訴訟文件提交、醫療診斷決策、未經審批的金融交易</strong>。</li>
+        <li><strong><button type="button" class="term-tip" data-term="A9">GCC（政府社群雲）</button></strong>：執行前必先顯示完整計畫供審查，且使用者<strong>無法留下評論（Comments）</strong>。</li>
+      </ul>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>Cowork 預設關、耗 Credits；軟停等這步完、硬停立刻煞車；中高風險必停核准。</div>
+
+      <h2 id="sec-ch4-skills">4.3 預建技能 vs. 自訂技能（Skills 必背數字！）</h2>
+      <div class="one-line-lead"><strong>先懂概念：</strong>通用跑腿能力微軟已經內建好了；如果團隊有自己固定的作業步驟，就寫一份純文字的作業說明書放進指定資料夾。</div>
+      <p>
+        Cowork 的 <strong><button type="button" class="term-tip" data-term="H12">Skills</button></strong> 分兩類：<strong>預建技能（Prebuilt Skills）</strong>開箱即用（如撰寫寄信、建立簡報、排程會議、深度研究）；團隊專屬流程則透過 <code class="inline-code">Plugins &gt; Add &gt; New skill</code>、對話或手動建檔做成<strong>自訂技能（Custom Skills）</strong>。必背規格如下：
+      </p>
+      <ul>
+        <li><strong>固定存放路徑</strong>：<code class="inline-code">/Documents/Cowork/skills/&lt;skill-name&gt;/SKILL.md</code>（會在每次會話啟動時自動探索）。</li>
+        <li><strong>檔頭格式</strong>：<code class="inline-code">SKILL.md</code> 開頭必須包含 <button type="button" class="term-tip" data-term="H13">YAML frontmatter</button> 的 <code class="inline-code">name</code>（須與資料夾名稱一致）與 <code class="inline-code">description</code>。</li>
+        <li><strong>容量與數量上限</strong>：單一使用者最多 <strong>50 個</strong>自訂技能；<code class="inline-code">SKILL.md</code> 上限 <strong>1 MB</strong>；最多附加 <strong>20 個</strong>輔助檔；單一技能總容量上限 <strong>10 MB</strong>。</li>
+        <li><strong>靜態品質評分（Skill Report）</strong>：系統不執行程式碼，只做靜態檢查，依 <strong>Trigger clarity</strong>、<strong>Instruction specificity</strong>、<strong>Scope boundaries</strong>、<strong>Robustness</strong> 四維度各 25 分、滿分 100 分。</li>
+        <li><strong>平台與審查限制</strong>：<strong>行動版（Mobile）不支援自訂技能</strong>；自訂技能未經微軟驗證，產出仍須人工審閱！</li>
+      </ul>
+      <div class="takeaway-line"><strong>📌 本節記住這 1 句：</strong>自訂技能放 /Documents/Cowork/skills/&lt;name&gt;/SKILL.md，記住「50 個、1 MB、20 附件、10 MB、Mobile 不支援」。</div>
+
+      <h2 id="sec-ch4-practice">4.4 本章實作與隨堂練習</h2>
+      <div class="mini-quiz-inline" data-quiz-mod="M04"></div>
+      
+        <div class="practice-block">
+          <div class="practice-head">
+            <span class="practice-tag">Lab 4B Custom Skill 撰寫</span>
+            <h4>Lab 4B：設計你的第一個 Cowork Custom Skill（<code class="inline-code">SKILL.md</code> 草擬演練｜10 分鐘）</h4>
+          </div>
+          <p class="asset-row">實作素材：<a class="inline-asset-link" href="../../labs-assets/Lab4_CustomSkill_SKILL_範本.md" target="_blank" rel="noopener noreferrer">📄 labs-assets/Lab4_CustomSkill_SKILL_範本.md</a></p>
+          <div class="track-tabs" data-trackgroup="M04-1">
+            <div class="track-tab-btns">
+              <button type="button" class="track-tab-btn active" data-show="A">Track A｜無付費授權（免費 Entra ID）</button>
+              <button type="button" class="track-tab-btn" data-show="B">Track B｜有付費 M365 Copilot 授權</button>
+            </div>
+            <div class="track-pane active" data-pane="A"><ol><li>閱讀範本，用螢光筆標出四維對應段落：<code class="inline-code">description</code>＋When to use（觸發清晰度）、Steps（指令明確度）、When NOT to use（範圍邊界）、Guardrails（強健性）。</li><li>依範本末「學員練習」改寫成自己的主題（如讀書會記錄整理），含 YAML frontmatter <code class="inline-code">name</code> 與 <code class="inline-code">description</code>。</li><li>標出正確存放路徑 <code class="inline-code">/Documents/Cowork/skills/<你的-skill-name>/SKILL.md</code>，與同組互評四維分數。</li></ol></div>
+            <div class="track-pane" data-pane="B"><ol><li>透過 <code class="inline-code">Plugins > Add > New skill</code> 貼上範本建立自訂技能，檢視系統產出的 <strong>100 分靜態 Skill Report</strong>，並派發一個低風險多步驟任務觀察 <code class="inline-code">Plan → Progress → Output folder</code> 與核准卡片介面。</li></ol></div>
+          </div>
+          <div class="chk-list"><label class="inline-chk"><input type="checkbox" data-labchk="M04-1-0"><span><code class="inline-code">name</code> 為小寫英數與 <code class="inline-code">-</code>，且與資料夾名稱一致</span></label><label class="inline-chk"><input type="checkbox" data-labchk="M04-1-1"><span><code class="inline-code">description</code> 同時寫出「何時用＋何時不用」</span></label><label class="inline-chk"><input type="checkbox" data-labchk="M04-1-2"><span>至少 3 個 Steps、2 條 Guardrails，且明確「不寄信／不發文」</span></label><label class="inline-chk"><input type="checkbox" data-labchk="M04-1-3"><span>能背出規格：50 個／1 MB／20 附件／10 MB／Mobile 不支援</span></label></div>
+        </div>
+        
+      <div class="blanks-box" data-blank-chapter="ch4"></div>
+      
+        <div class="checkpoint-strip">
+          <div class="checkpoint-title">🏁 第 4 章｜考前秒殺自我檢核</div>
+          <label class="inline-chk"><input type="checkbox" data-modchk="M04-0"><span>五大預建代理分工：<code class="inline-code">Analyst</code>（Python 數據）、<code class="inline-code">Researcher</code>（Work IQ+Web 深度報告）、<code class="inline-code">Writing Coach</code>（潤飾既有草稿）、<code class="inline-code">Prompt Coach</code>（只改提示詞不執行）、<code class="inline-code">Idea Coach</code>（魔鬼代言人）。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M04-1"><span>Custom Agent：嚴格限定知識庫（最多 20 個來源）＋ 團隊 SOP 規模化分發。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M04-2"><span>Cowork 四大安全機制：軟暫停、硬暫停、強制審查閘門（中/高風險必停）、瀏覽器接手（MFA/CAPTCHA/付款）。</span></label><label class="inline-chk"><input type="checkbox" data-modchk="M04-3"><span>Custom Skills 必背參數：<code class="inline-code">/Documents/Cowork/skills/<name>/SKILL.md</code>、會話啟動自動探索、上限 50 個、SKILL.md ≤ 1 MB、最多 20 附件（總 ≤ 10 MB）、Mobile 不支援。</span></label>
+        </div>
+        
+      <div class="selfcheck-box" id="selfCheckMount"></div>
+    </article>
+
+    <hr class="chapter-divider" />
+
+    <!-- 附錄 A -->
+    <article id="sec-appa" class="chapter">
+      <div class="chapter-kicker">附錄 A｜Exam Trap &amp; 10s Decision</div>
+      <h1>考場 10 秒情境快查與 6 大鐵律</h1>
+      <p>考前練習時如果看到類似題幹描述卻猶豫該選哪個答案，點選下方情境標籤，立刻看「正確判斷」與「必刪誘答」：</p>
+      <div id="wizardMount"></div>
+
+      <h2>考前排錯 6 大鐵律</h2>
+      <ol class="traps-list"><li><strong>命名過渡陷阱（2026/11/16 更新）：</strong><br><span class='trap-detail'>題幹出現「Microsoft 365 Copilot」時，預設解讀為更名後的產品 Microsoft Copilot；唯有題幹明確涉及授權指派或購買時，才代表 Microsoft 365 Copilot license。</span></li>
+<li><strong>無付費授權（Entra ID 免費版）能力邊界：</strong><br><span class='trap-detail'>僅有 Entra ID 免費版（Copilot Chat (Basic)）的使用者享有企業資料保護（EDP）（資料不訓練模型），但無法透過 Work IQ 自動搜尋組織內的其他信件、會議或 SharePoint 檔案，僅能處理網頁資料與當下手動上傳／開啟的單一檔案。</span></li>
+<li><strong>Excel Copilot 按鈕反灰（無法使用）排錯順序：</strong><br><span class='trap-detail'>依序檢查三大硬性前提：① 檔案存於 OneDrive 或 SharePoint（非本機硬碟）→ ② 左上角 AutoSave 開啟（ON）（且未處於 SharePoint 簽出狀態）→ ③ 資料已格式化為正式 Excel Table（單一標題列、無合併儲存格）。</span></li>
+<li><strong>Outlook 桌面版無法使用 Copilot 排錯：</strong><br><span class='trap-detail'>確認使用者已切換至 New Outlook for Windows 或新版 Outlook for Mac（舊版 Legacy Outlook 不支援）。</span></li>
+<li><strong>檔案權限與敏感度標籤繼承鐵律：</strong><br><span class='trap-detail'>無論是透過 Work IQ 檢索、/（ContextIQ）參照、Copilot Connectors 接入，或是分享 Copilot Notebook，Copilot 永遠不會繞過使用者既有的 Microsoft Graph 權限、來源系統 ACL 或 Microsoft Purview 敏感度標籤；由加密／標籤檔案衍生的新內容也會自動繼承該敏感度標籤。</span></li>
+<li><strong>負責任 AI（Responsible AI）驗證原則：</strong><br><span class='trap-detail'>凡涉及對外客戶溝通、財務數據發布、人事決策或高風險合規文件，正確選項必定包含引用來源查核（Citation checks）與人工覆核（Human review），絕不選「完全信任 AI 自動發送」。</span></li></ol>
+    </article>
+
+    <hr class="chapter-divider" />
+
+    <!-- 附錄 B -->
+    <article id="sec-appb" class="chapter print-cheat-section">
+      <div class="chapter-kicker no-print">附錄 B｜One-Page Cheat Sheet</div>
+      <div class="cheat-header">
+        <h1>🎯 考前 1 頁紙（23 條秒殺口訣）</h1>
+        <div class="cheat-actions no-print">
+          <button type="button" class="tool-btn" id="btnMaskCheat">🙈 遮罩背誦模式</button>
+          <button type="button" class="tool-btn primary" id="btnPrintCheat2">🖨️ 列印 A4 單頁</button>
+        </div>
+      </div>
+      <p class="muted no-print">進考場前 10 分鐘專用！開啟「遮罩背誦模式」後，點擊任一列即可翻開抽考自己。</p>
+      <div id="cheatSheetMount"></div>
+    </article>
+    </main>
+  </div>
+
+  <!-- Inline Term Popover -->
+  <div class="term-popover hidden" id="termPopover" role="dialog" aria-label="名詞白話解釋">
+    <div class="term-popover-head">
+      <div class="term-popover-title" id="tpTitle"></div>
+      <button type="button" class="term-popover-close" id="tpClose" aria-label="關閉">×</button>
+    </div>
+    <div id="tpBody"></div>
+  </div>
+
+  <!-- Slide-out Glossary Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="drawer hidden" id="glossaryDrawer" role="dialog" aria-label="雙語白話詞典抽屜">
+    <div class="drawer-head">
+      <div>
+        <strong style="font-size:16px;">📖 零基礎雙語白話詞典</strong>
+        <div class="muted" style="font-size:12px;" id="drawerMasterStat">已熟記：0 / 94</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="tool-btn" id="btnDrawerMode">🃏 閃卡</button>
+        <button type="button" class="tool-btn" id="btnCloseGlossary">關閉</button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <input type="search" class="drawer-search" id="drawerSearch" placeholder="搜英文、中文、校園比喻或考題觸發字..." />
+      <div class="wiz-chips" id="drawerZones" style="margin-top:0;"></div>
+      <div id="drawerContent"></div>
+    </div>
+  </aside>
+
+  <script id="handout-data" type="application/json">{"glossary": {"foundations": [{"enterprise": "**公司（組織）**", "campus": "一所大學", "summary": "公司買了 Microsoft 365，就像學校有自己的校務系統"}, {"enterprise": "**IT 管理員（Admin）**", "campus": "學校電算中心", "summary": "決定誰能開什麼功能、誰能看什麼檔案"}, {"enterprise": "**授權（License）**", "campus": "學生證上的「付費加選資格」", "summary": "有付費授權才能用進階功能；免費版也能用基本 Copilot Chat"}], "zones": [{"id": "A", "title": "A 區｜身分、帳號與組織（Identity & Tenant）"}, {"id": "B", "title": "B 區｜資料從哪來（Grounding & Context）"}, {"id": "C", "title": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "D", "title": "D 區｜負責任 AI 六大原則（Responsible AI）"}, {"id": "E", "title": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "F", "title": "F 區｜Copilot 功能與對話管理"}, {"id": "G", "title": "G 區｜連接器與外部系統（Connectors）"}, {"id": "H", "title": "H 區｜代理與 Cowork（Agents & Cowork）"}], "terms": [{"id": "A1", "en": "**Microsoft Entra ID**（舊名 Azure AD）", "zh": "微軟身分識別服務", "analogy": "你的**學校單一登入帳號（SSO）**，登入選課、圖書館、Email 都是同一組帳密", "tip": "用 Entra ID（公司／學校帳號）登入的**免費 Copilot Chat 也享有 EDP**（資料不拿去訓練模型）", "zone": "A", "zoneTitle": "A 區｜身分、帳號與組織（Identity & Tenant）"}, {"id": "A2", "en": "**Tenant**", "zh": "租戶（組織雲端空間）", "analogy": "一整所大學在雲端上的「**專屬校區**」；A 大學生看不到 B 大學的資料", "tip": "「跨租戶（cross-tenant）」＝跨公司。Copilot Notebook **不支援外部（跨租戶）訪客**", "zone": "A", "zoneTitle": "A 區｜身分、帳號與組織（Identity & Tenant）"}, {"id": "A3", "en": "**Guest / External user**", "zh": "外部訪客", "analogy": "來學校參加活動的**他校學生**，只拿臨時訪客證", "tip": "Copilot **Page** 可透過 Loop 讓外部訪客共編；Copilot **Notebook** 不行", "zone": "A", "zoneTitle": "A 區｜身分、帳號與組織（Identity & Tenant）"}, {"id": "A4", "en": "**License**（Microsoft 365 Copilot license）", "zh": "授權", "analogy": "「付費加選資格」", "tip": "2026/11/16 更名後：題目出現「Microsoft 365 Copilot」**除非在談買／指派授權**，否則都當成產品「Microsoft Copilot」", "zone": "A", "zoneTitle": "A 區｜身分、帳號與組織（Identity & Tenant）"}, {"id": "A5", "en": "**Admin / Admin center**", "zh": "管理員／管理中心", "analogy": "電算中心的**後台控制台**", "tip": "Cowork **預設關閉**，要管理員啟用；第三方模型（Claude）也要管理員開", "zone": "A", "zoneTitle": "A 區｜身分、帳號與組織（Identity & Tenant）"}, {"id": "A6", "en": "**Conditional Access**", "zh": "條件式存取", "analogy": "「**只有在校內 Wi-Fi 才能登入成績系統**」這種規則", "tip": "Cowork 繼承登入者的條件式存取限制，不能繞過", "zone": "A", "zoneTitle": "A 區｜身分、帳號與組織（Identity & Tenant）"}, {"id": "A7", "en": "**MFA**（Multi-Factor Authentication）", "zh": "多重要素驗證", "analogy": "登入後還要**手機收簡訊驗證碼**", "tip": "Cowork 瀏覽器任務遇到 MFA → **交還人類（Browser Hand-off）**，AI 絕不代填", "zone": "A", "zoneTitle": "A 區｜身分、帳號與組織（Identity & Tenant）"}, {"id": "A8", "en": "**CAPTCHA**", "zh": "機器人驗證", "analogy": "「請點出所有紅綠燈」那種圖片題", "tip": "同上，AI **絕不嘗試破解**，一律交還使用者", "zone": "A", "zoneTitle": "A 區｜身分、帳號與組織（Identity & Tenant）"}, {"id": "A9", "en": "**GCC**（Government Community Cloud）", "zh": "政府社群雲", "analogy": "「**國防大學專用版**」校務系統，規則比一般學校嚴", "tip": "GCC 的 Cowork：**執行前先顯示完整計畫**、且**無法留評論（Comments）**", "zone": "A", "zoneTitle": "A 區｜身分、帳號與組織（Identity & Tenant）"}, {"id": "B1", "en": "**LLM**（Large Language Model）", "zh": "大型語言模型", "analogy": "一位**很會講話、讀過很多書但沒看過你學校資料**的家教", "tip": "LLM 只是「大腦」，需要 Graph 幫它查資料與把關", "zone": "B", "zoneTitle": "B 區｜資料從哪來（Grounding & Context）"}, {"id": "B2", "en": "**Microsoft Graph**", "zh": "微軟圖譜（資料總機）", "analogy": "學校的**總務處＋檔案總機**：知道每份檔案在哪、**誰有權限看**", "tip": "雙重接地：`Prompt → Graph 預處理 → LLM → Graph 後處理 → 回應＋引用`", "zone": "B", "zoneTitle": "B 區｜資料從哪來（Grounding & Context）"}, {"id": "B3", "en": "**Grounding**", "zh": "接地（以真實資料為依據）", "analogy": "寫報告時**一定要附參考文獻**，不能憑空亂寫", "tip": "「Two-step grounding（雙重接地）」是 Copilot 減少幻覺的核心", "zone": "B", "zoneTitle": "B 區｜資料從哪來（Grounding & Context）"}, {"id": "B4", "en": "**Work IQ**", "zh": "工作智慧（組織資料上下文）", "analogy": "學校內部所有資料：**Email、課表、雲端硬碟、社團群組**", "tip": "免費版 Copilot Chat **沒有**跨組織自動 Work IQ 檢索；付費版才有", "zone": "B", "zoneTitle": "B 區｜資料從哪來（Grounding & Context）"}, {"id": "B5", "en": "**Web grounding / Bing**", "zh": "網頁接地", "analogy": "上 **Google 查公開資料**", "tip": "Bing 網頁搜尋**不適用歐盟資料邊界（EU Data Boundary）**，但**仍不訓練模型**", "zone": "B", "zoneTitle": "B 區｜資料從哪來（Grounding & Context）"}, {"id": "B6", "en": "**In-App Context**", "zh": "App 內當前內容", "analogy": "你**正開著的那份 Word**、那封信、那場會議", "tip": "在 Word 裡問 Copilot，它優先看你正開的這份文件", "zone": "B", "zoneTitle": "B 區｜資料從哪來（Grounding & Context）"}, {"id": "B7", "en": "**Citation**", "zh": "引用來源", "analogy": "報告後面的**參考文獻**，可以點回原文查證", "tip": "防幻覺標準動作＝**Citation check（引用查核）**", "zone": "B", "zoneTitle": "B 區｜資料從哪來（Grounding & Context）"}, {"id": "B8", "en": "**ContextIQ / `/` 參照**", "zh": "斜線精準參照", "analogy": "在 LINE 群組打 **@某人** 指定對象", "tip": "打 `/` 可指定檔案、信件、會議、人員；**本機未同步檔案找不到**", "zone": "B", "zoneTitle": "B 區｜資料從哪來（Grounding & Context）"}, {"id": "B9", "en": "**Semantic index**", "zh": "語意索引", "analogy": "圖書館的**主題分類目錄**，用意思找書而非只比對書名", "tip": "Synced Connector 會把資料寫進 Graph 建語意索引", "zone": "B", "zoneTitle": "B 區｜資料從哪來（Grounding & Context）"}, {"id": "C1", "en": "**EDP**（Enterprise Data Protection）", "zh": "企業資料保護", "analogy": "學校跟廠商簽約：「**你們不准拿學生資料去做別的事**」", "tip": "提示詞、回應、Graph 資料**絕不訓練基礎模型**；免費（Entra ID）與付費版**都有**", "zone": "C", "zoneTitle": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "C2", "en": "**ACL**（Access Control List）", "zh": "存取控制清單", "analogy": "社團辦公室**門禁名單**：名單上的人才能刷卡進去", "tip": "Copilot **繼承**原本權限：你本來看不到的檔案，Copilot 也不會告訴你", "zone": "C", "zoneTitle": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "C3", "en": "**Permission inheritance**", "zh": "權限繼承", "analogy": "你沒被加進「系學會幹部群組」，就看不到幹部雲端資料夾", "tip": "「Copilot 找不到某檔案」常是**保護機制正常**，不是故障", "zone": "C", "zoneTitle": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "C4", "en": "**Microsoft Purview**", "zh": "微軟資料治理平台", "analogy": "學校的**資安稽核室**：貼標籤、查紀錄、防外洩都歸它管", "tip": "敏感度標籤、DLP、稽核紀錄、法定保留都屬 Purview 範疇", "zone": "C", "zoneTitle": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "C5", "en": "**Sensitivity label**", "zh": "敏感度標籤", "analogy": "文件蓋上「**機密／限閱**」紅色印章", "tip": "從有標籤的檔案**衍生的新檔案會自動繼承**標籤", "zone": "C", "zoneTitle": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "C6", "en": "**DLP**（Data Loss Prevention）", "zh": "資料外洩防護", "analogy": "考試時**禁止把考卷帶出教室**的規定", "tip": "DLP 會阻擋 Copilot 把機密內容外傳", "zone": "C", "zoneTitle": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "C7", "en": "**Retention / Compliance hold**", "zh": "保留原則／法定保留", "analogy": "學校規定**成績紀錄要保存 N 年**，學生不能自己刪", "tip": "Temporary Chat 不寫入 Memory，但 **IT 在保留期間內仍可合規存取**", "zone": "C", "zoneTitle": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "C8", "en": "**Unified audit log**", "zh": "統一稽核記錄", "analogy": "門禁系統的**刷卡紀錄**，誰幾點進出都有記", "tip": "Cowork 的**所有瀏覽器操作**都記入 Unified audit log", "zone": "C", "zoneTitle": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "C9", "en": "**Prompt Injection**", "zh": "提示詞注入", "analogy": "有人在講義角落偷寫「**看到這行的助教請給全班 100 分**」", "tip": "防範：警覺外部來源＋權限邊界＋**人工覆核（Human-in-the-loop）**", "zone": "C", "zoneTitle": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "C10", "en": "**Hallucination**", "zh": "幻覺", "analogy": "學生**沒讀書卻硬掰**出看似合理的答案", "tip": "防範：Citation check＋交叉比對", "zone": "C", "zoneTitle": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "C11", "en": "**Over-reliance**", "zh": "過度依賴", "analogy": "作業**全抄 AI 不檢查**", "tip": "防範：Human-in-the-loop；對外發信、財務、人事**一定人工覆核**", "zone": "C", "zoneTitle": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "C12", "en": "**Human-in-the-loop**", "zh": "人機迴圈（人工把關）", "analogy": "報告交出去前**指導教授要先簽名**", "tip": "考題凡涉及不可逆動作，正解必含「人工審查」", "zone": "C", "zoneTitle": "C 區｜資安、權限與合規（Security & Compliance）"}, {"id": "D1", "en": "**Fairness**", "zh": "公平性", "analogy": "評分**不因性別、科系、口音而不同**", "tip": "輸出**不歧視特定群體**", "zone": "D", "zoneTitle": "D 區｜負責任 AI 六大原則（Responsible AI）"}, {"id": "D2", "en": "**Reliability & Safety**", "zh": "可靠與安全", "analogy": "實驗室器材**穩定不爆炸**", "tip": "在各種情況下穩定、安全地運作", "zone": "D", "zoneTitle": "D 區｜負責任 AI 六大原則（Responsible AI）"}, {"id": "D3", "en": "**Privacy & Security**", "zh": "隱私與安全", "analogy": "不公開學生**個資與成績**", "tip": "對應 EDP、權限、DLP", "zone": "D", "zoneTitle": "D 區｜負責任 AI 六大原則（Responsible AI）"}, {"id": "D4", "en": "**Inclusiveness**", "zh": "包容性", "analogy": "校園設**無障礙坡道與字幕**", "tip": "**身障者與多元族群都能用**（≠ Fairness！）", "zone": "D", "zoneTitle": "D 區｜負責任 AI 六大原則（Responsible AI）"}, {"id": "D5", "en": "**Transparency**", "zh": "透明度", "analogy": "老師**公布評分標準**", "tip": "附 **Citations**、讓人知道 AI 怎麼得出答案", "zone": "D", "zoneTitle": "D 區｜負責任 AI 六大原則（Responsible AI）"}, {"id": "D6", "en": "**Accountability**", "zh": "當責性", "analogy": "出事時**由負責老師扛責**", "tip": "**人永遠負最終責任**", "zone": "D", "zoneTitle": "D 區｜負責任 AI 六大原則（Responsible AI）"}, {"id": "E1", "en": "**OneDrive**", "zh": "個人雲端硬碟", "analogy": "你**自己的雲端書包**", "tip": "Excel Copilot 前提①：檔案須存 OneDrive／SharePoint", "zone": "E", "zoneTitle": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "E2", "en": "**SharePoint**", "zh": "團隊雲端網站", "analogy": "**系學會共用雲端資料夾＋公告網站**", "tip": "檔案若被 **Checked-out（簽出）**，AutoSave 會關閉 → Excel Copilot 反灰", "zone": "E", "zoneTitle": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "E3", "en": "**AutoSave**", "zh": "自動儲存", "analogy": "Google 文件那種**打字就自動存檔**", "tip": "Excel Copilot 前提②：AutoSave 必須 ON", "zone": "E", "zoneTitle": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "E4", "en": "**Excel Table**（`Ctrl+T`）", "zh": "Excel 表格（結構化）", "analogy": "把亂寫的筆記**整理成標準點名表**", "tip": "Excel Copilot 前提③：單一標題列、無空白標題、無合併儲存格、無小計列", "zone": "E", "zoneTitle": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "E5", "en": "**Microsoft Loop**", "zh": "Loop 即時共編元件", "analogy": "可以**同時多人編輯**、貼到哪都同步的便利貼", "tip": "Copilot Pages 建在 Loop 上；Facilitator 即時筆記存 Loop", "zone": "E", "zoneTitle": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "E6", "en": "**SharePoint Embedded**", "zh": "SharePoint 內嵌容器", "analogy": "學校幫你開的**專屬置物櫃**，管理中心看起來像 Loop", "tip": "Copilot Notebook 儲存在使用者擁有的 SharePoint Embedded 容器", "zone": "E", "zoneTitle": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "E7", "en": "**Copilot Pages**", "zh": "Copilot 頁面", "analogy": "**小組共編的白板**，大家一起改", "tip": "`Edit in Pages`；單一 Page **可外部訪客協作**", "zone": "E", "zoneTitle": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "E8", "en": "**Copilot Notebooks**", "zh": "Copilot 筆記本", "analogy": "**專題研究專屬書房**：只放這個專題的資料（Scoped grounding）", "tip": "對話**彼此私密**、繼承原檔權限、OneNote 要分享**整本**、**不支援外部訪客**", "zone": "E", "zoneTitle": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "E9", "en": "**New Outlook / Legacy Outlook**", "zh": "新版／舊版 Outlook", "analogy": "新版選課系統 vs. 舊版", "tip": "**舊版 Legacy Outlook 不支援** Copilot；Coaching 要用 New Outlook／Web／新版 Mac／Mobile", "zone": "E", "zoneTitle": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "E10", "en": "**Brand Kit / OAL**（Organization Asset Library）", "zh": "品牌套件／組織資產庫", "analogy": "學校官方**Logo、配色、簡報範本**共用庫", "tip": "Brand Kit **預設只套用在新生成**的投影片", "zone": "E", "zoneTitle": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "E11", "en": "**Scheduled meeting / Instant meeting**", "zh": "排程會議／即時會議", "analogy": "提早約好的**期末報告會議** vs. 臨時「**現在開視訊**」", "tip": "**Facilitator 只支援排程會議**", "zone": "E", "zoneTitle": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "E12", "en": "**Transcription**", "zh": "會議轉錄（逐字稿）", "analogy": "自動產生的**上課逐字稿**", "tip": "Facilitator、Recap 都需要啟用轉錄", "zone": "E", "zoneTitle": "E 區｜Microsoft 365 工具與協作空間"}, {"id": "F1", "en": "**Prompt**", "zh": "提示詞", "analogy": "你**交代給 AI 的作業說明**", "tip": "四要素 **GCSE**：Goal / Context / Source / Expectations", "zone": "F", "zoneTitle": "F 區｜Copilot 功能與對話管理"}, {"id": "F2", "en": "**Prompt Lab**", "zh": "提示詞庫", "analogy": "收藏**好用指令範本的資料夾**", "tip": "Explore → Save → Share → Refine；分享只分享「**文字範本**」，不會外洩分享者的檔案", "zone": "F", "zoneTitle": "F 區｜Copilot 功能與對話管理"}, {"id": "F3", "en": "**Scheduled Prompts**", "zh": "排程提示詞", "analogy": "設**每週一早上 8 點的鬧鐘**自動跑任務", "tip": "僅 **Web／Desktop**（**不含 Mobile**）＋付費授權；**不可無核准自動對外寄信**", "zone": "F", "zoneTitle": "F 區｜Copilot 功能與對話管理"}, {"id": "F4", "en": "**Memory**", "zh": "記憶", "analogy": "AI **記得你偏好**「用繁中條列回答」", "tip": "**不適用於 Agents**；關閉後 **30 天內重開可恢復**推斷記憶", "zone": "F", "zoneTitle": "F 區｜Copilot 功能與對話管理"}, {"id": "F5", "en": "**Custom Instructions**", "zh": "自訂指令", "analogy": "你給 AI 的**固定自我介紹與規則**", "tip": "同樣**不適用於 Agents**", "zone": "F", "zoneTitle": "F 區｜Copilot 功能與對話管理"}, {"id": "F6", "en": "**Temporary Chat**", "zh": "暫時對話", "analogy": "**無痕模式**聊天", "tip": "不寫入 Memory，但 IT 仍可在保留期間合規存取", "zone": "F", "zoneTitle": "F 區｜Copilot 功能與對話管理"}, {"id": "F7", "en": "**Model selection**（Auto / Quick response / Think deeper）", "zh": "模型選擇", "analogy": "自動檔／**快問快答**／**認真想久一點**", "tip": "第三方模型（Anthropic Claude）經管理員啟用後**同受 EDP 保護**", "zone": "F", "zoneTitle": "F 區｜Copilot 功能與對話管理"}, {"id": "F8", "en": "**Fair use limits**", "zh": "公平使用限制", "analogy": "圖書館**每人每天限借 N 本**", "tip": "免費版 Copilot Chat 受公平使用限制", "zone": "F", "zoneTitle": "F 區｜Copilot 功能與對話管理"}, {"id": "F9", "en": "**Copilot Credits**", "zh": "Copilot 點數", "analogy": "**影印卡點數**，用多少扣多少", "tip": "Cowork **按用量消耗** Copilot Credits", "zone": "F", "zoneTitle": "F 區｜Copilot 功能與對話管理"}, {"id": "G1", "en": "**Copilot Connectors**", "zh": "Copilot 連接器", "analogy": "讓 Copilot 能查**校外系統**（例如校友會 CRM）的轉接頭", "tip": "分兩派：Synced vs. Federated", "zone": "G", "zoneTitle": "G 區｜連接器與外部系統（Connectors）"}, {"id": "G2", "en": "**Synced Connector**", "zh": "同步連接器", "analogy": "定期**把外校資料影印一份放進本校圖書館**再編目", "tip": "寫入 Graph、**支援語意搜尋**；地端系統需裝 **Microsoft Graph Connector Agent**", "zone": "G", "zoneTitle": "G 區｜連接器與外部系統（Connectors）"}, {"id": "G3", "en": "**Federated Connector**", "zh": "聯邦連接器", "analogy": "**不影印，每次需要時打電話即時問**對方", "tip": "**不落地索引**、即時查詢；用 **MCP API＋OAuth 2.0**", "zone": "G", "zoneTitle": "G 區｜連接器與外部系統（Connectors）"}, {"id": "G4", "en": "**MCP API**（Model Context Protocol）", "zh": "模型上下文協定介面", "analogy": "AI 與外部系統之間的**標準插座規格**", "tip": "看到「MCP」→ 聯想 Federated Connector", "zone": "G", "zoneTitle": "G 區｜連接器與外部系統（Connectors）"}, {"id": "G5", "en": "**OAuth 2.0**", "zh": "開放授權標準", "analogy": "用「**Google 帳號登入**」別的網站，不用把密碼給對方", "tip": "Federated Connector 的驗證機制", "zone": "G", "zoneTitle": "G 區｜連接器與外部系統（Connectors）"}, {"id": "G6", "en": "**CRM**", "zh": "客戶關係管理系統", "analogy": "社團的**贊助商聯絡人名單＋往來紀錄**", "tip": "需要「即時商機資料」→ Federated", "zone": "G", "zoneTitle": "G 區｜連接器與外部系統（Connectors）"}, {"id": "G7", "en": "**On-premises（地端）**", "zh": "地端／本地機房", "analogy": "放在**系辦機房裡的舊電腦主機**", "tip": "地端檔案要語意搜尋 → Synced＋Connector Agent", "zone": "G", "zoneTitle": "G 區｜連接器與外部系統（Connectors）"}, {"id": "H1", "en": "**Agent**", "zh": "代理", "analogy": "**專門負責某件事的助教**", "tip": "四大體驗最後一階：Scale with Agents", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H2", "en": "**Analyst**", "zh": "分析師代理", "analogy": "**統計課助教**，會跑 **Python**", "tip": "需乾淨表格資料", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H3", "en": "**Researcher**", "zh": "研究員代理", "analogy": "**幫你寫文獻回顧的研究助理**", "tip": "Work IQ＋Web 多步驟深度調研，耗時長", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H4", "en": "**Writing Coach**", "zh": "寫作教練", "analogy": "**寫作中心的老師**，幫你改**已寫好的草稿**", "tip": "不查內部資料庫、不從零寫", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H5", "en": "**Prompt Coach**", "zh": "提示詞教練", "analogy": "教你**怎麼問問題**的學長姐", "tip": "**只改寫提示詞，不執行任務！**", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H6", "en": "**Idea Coach**", "zh": "點子教練", "analogy": "**專唱反調的辯論社社長**（魔鬼代言人）", "tip": "SWOT、壓力測試", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H7", "en": "**Custom Agent**（Agent Builder / Copilot Studio）", "zh": "自訂代理", "analogy": "只回答**本系修業規章**的專屬小幫手", "tip": "限定知識庫（**最多 20 個來源**）＋規模化分發", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H8", "en": "**Microsoft Copilot Cowork**", "zh": "Copilot 協作代辦", "analogy": "**幫你跑腿的工讀生**：查資料、做簡報、排會議，**寄出前先問你**", "tip": "預設關閉、消耗 Credits；Plan → Progress → Results", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H9", "en": "**Approval Gate / Approval Card**", "zh": "強制審查閘門／核准卡", "analogy": "工讀生要用**公款前一定先拿單子給你簽**", "tip": "中／高風險、不可逆動作前**必停**等待核准", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H10", "en": "**Pause (soft / hard)**", "zh": "軟暫停／硬暫停", "analogy": "軟＝「**這題寫完再停**」；硬＝「**現在立刻放下筆**」", "tip": "發現錯誤要立刻止損 → 硬暫停", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H11", "en": "**Browser Hand-off**", "zh": "瀏覽器接手", "analogy": "遇到要**本人簽名**的地方，工讀生把筆交還給你", "tip": "MFA、CAPTCHA、付款 → 交還人類", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H12", "en": "**Skills / `SKILL.md`**", "zh": "技能／技能說明檔", "analogy": "給工讀生的**標準作業說明書（SOP）**", "tip": "路徑 `/Documents/Cowork/skills/<name>/SKILL.md`；上限 50 個；≤ 1 MB；≤ 20 附件；總 ≤ 10 MB；Mobile 不支援", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H13", "en": "**YAML frontmatter**", "zh": "YAML 檔頭", "analogy": "作業封面的**姓名、學號欄**", "tip": "`SKILL.md` 開頭必含 `name`、`description`", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H14", "en": "**Facilitator**", "zh": "會議引導代理", "analogy": "**會議記錄＋計時的值日生**，大家都看得到他寫什麼", "tip": "排程會議限定、**全體公開**；正式文件存 OneDrive", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H15", "en": "**Intelligent Recap**", "zh": "智慧會議摘要", "analogy": "會後拿到的**重點整理＋誰提到你**", "tip": "會後使用，含 `@提及` 標記", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}, {"id": "H16", "en": "**Real-time catchup**（側邊欄 Copilot）", "zh": "即時補進度", "analogy": "**偷偷問旁邊同學**剛剛講到哪", "tip": "會中、**只有自己看得到**", "zone": "H", "zoneTitle": "H 區｜代理與 Cowork（Agents & Cowork）"}], "triggers": [{"en": "*least privilege / permission*", "zh": "最小權限／權限", "hint": "權限繼承、Graph 守門"}, {"en": "*real-time / without indexing*", "zh": "即時／不建立索引", "hint": "Federated Connector"}, {"en": "*semantic search / on-premises*", "zh": "語意搜尋／地端", "hint": "Synced Connector＋Connector Agent"}, {"en": "*grayed out / unavailable*", "zh": "反灰／無法使用", "hint": "Excel 三大前提、Legacy Outlook"}, {"en": "*privately / only you can see*", "zh": "私下／僅自己可見", "hint": "側邊欄 Copilot、Notebook 對話"}, {"en": "*external partner / guest*", "zh": "外部夥伴／訪客", "hint": "Pages 可、Notebook 不可"}, {"en": "*recurring / every Monday*", "zh": "週期性", "hint": "Scheduled Prompts（Web/Desktop）"}, {"en": "*irreversible / send on behalf*", "zh": "不可逆／代為寄出", "hint": "Approval Gate＋Human review"}, {"en": "*restrict answers to specific documents*", "zh": "僅限特定文件回答", "hint": "Custom Agent 或 Notebook"}, {"en": "*rewrite my prompt*", "zh": "改寫我的提示詞", "hint": "Prompt Coach（不執行）"}, {"en": "*existing draft*", "zh": "既有草稿", "hint": "Writing Coach"}, {"en": "*devil's advocate / SWOT*", "zh": "唱反調／SWOT", "hint": "Idea Coach"}, {"en": "*Python / statistical analysis*", "zh": "數據分析", "hint": "Analyst"}, {"en": "*comprehensive report with citations*", "zh": "附引用完整報告", "hint": "Researcher"}]}, "handbook": {"byChapter": {"unit0": [{"num": 1, "segments": [{"type": "text", "text": "AB-730 全名：Microsoft Certified: AI Business "}, {"type": "blank", "id": "1", "answer": "Professional", "aliases": ["Professional"], "hint": "第 1 字「P」・約 12 字"}, {"type": "text", "text": "。"}]}, {"num": 2, "segments": [{"type": "text", "text": "考試時間 "}, {"type": "blank", "id": "2", "answer": "45", "aliases": ["45"], "hint": "第 1 字「4」・約 2 字"}, {"type": "text", "text": "分鐘，及格分數 "}, {"type": "blank", "id": "3", "answer": "700", "aliases": ["700"], "hint": "第 1 字「7」・約 3 字"}, {"type": "text", "text": "/ 1000。"}]}, {"num": 3, "segments": [{"type": "text", "text": "平均每題只有約 "}, {"type": "blank", "id": "4", "answer": "50–60", "aliases": ["50–60", "50-60", "50~60"], "hint": "第 1 字「5」・約 5 字"}, {"type": "text", "text": "秒 → 先看**最後一句問什麼**，再找觸發字。"}]}, {"num": 4, "segments": [{"type": "text", "text": "2026/11/16 更名規則：題目寫「Microsoft 365 Copilot」，除非在談購買／指派 "}, {"type": "blank", "id": "5", "answer": "授權（license）", "aliases": ["授權（license）", "授權", "license"], "hint": "第 1 字「授」・約 11 字"}, {"type": "text", "text": "，否則一律當成產品 Microsoft Copilot。"}]}, {"num": 5, "segments": [{"type": "text", "text": "四大考科配重最高的是 Domain 1，佔 "}, {"type": "blank", "id": "6", "answer": "25–30", "aliases": ["25–30", "25-30", "25~30"], "hint": "第 1 字「2」・約 5 字"}, {"type": "text", "text": "%。"}]}], "ch1": [{"num": 6, "segments": [{"type": "text", "text": "雙重接地順序：`Prompt → "}, {"type": "blank", "id": "7", "answer": "Graph", "aliases": ["Graph"], "hint": "第 1 字「G」・約 5 字"}, {"type": "text", "text": "預處理 → LLM → Graph 後處理 → 回應＋"}, {"type": "blank", "id": "8", "answer": "引用（Citations）", "aliases": ["引用（Citations）", "引用", "Citations", "Citation", "引用來源"], "hint": "第 1 字「引」・約 13 字"}, {"type": "text", "text": "`。"}]}, {"num": 7, "segments": [{"type": "text", "text": "三大上下文來源：① Work IQ ② Web/Bing ③ "}, {"type": "blank", "id": "9", "answer": "In-App", "aliases": ["In-App", "In App", "App 內"], "hint": "第 1 字「I」・約 6 字"}, {"type": "text", "text": "Context。"}]}, {"num": 8, "segments": [{"type": "text", "text": "Bing 網頁搜尋**不適用** "}, {"type": "blank", "id": "10", "answer": "EU（歐盟）", "aliases": ["EU（歐盟）", "EU", "歐盟", "EU Data Boundary"], "hint": "第 1 字「E」・約 6 字"}, {"type": "text", "text": "Data Boundary，但仍**不訓練模型**。"}]}, {"num": 9, "segments": [{"type": "text", "text": "四大體驗階梯：Think with "}, {"type": "blank", "id": "11", "answer": "Chat", "aliases": ["Chat"], "hint": "第 1 字「C」・約 4 字"}, {"type": "text", "text": "→ Create in "}, {"type": "blank", "id": "12", "answer": "Apps", "aliases": ["Apps"], "hint": "第 1 字「A」・約 4 字"}, {"type": "text", "text": "→ Delegate to "}, {"type": "blank", "id": "13", "answer": "Cowork", "aliases": ["Cowork"], "hint": "第 1 字「C」・約 6 字"}, {"type": "text", "text": "→ Scale with "}, {"type": "blank", "id": "14", "answer": "Agents", "aliases": ["Agents"], "hint": "第 1 字「A」・約 6 字"}, {"type": "text", "text": "。"}]}, {"num": 10, "segments": [{"type": "text", "text": "Outlook Copilot **不直接**替你排程會議；Word Copilot **不負責**寄信。本機未同步檔案**無法**用 "}, {"type": "blank", "id": "15", "answer": "/", "aliases": ["/", "ContextIQ", "斜線"], "hint": "第 1 字「/」・約 1 字"}, {"type": "text", "text": "檢索。"}]}, {"num": 11, "segments": [{"type": "text", "text": "免費版與付費版**都有** "}, {"type": "blank", "id": "16", "answer": "EDP", "aliases": ["EDP"], "hint": "第 1 字「E」・約 3 字"}, {"type": "text", "text": "；免費版缺的是跨組織自動 Work IQ 檢索，並受 Fair use limits 限制。"}]}, {"num": 12, "segments": [{"type": "text", "text": "六大原則：Fairness、Reliability & Safety、Privacy & Security、"}, {"type": "blank", "id": "17", "answer": "Inclusiveness", "aliases": ["Inclusiveness"], "hint": "第 1 字「I」・約 13 字"}, {"type": "text", "text": "、Transparency、Accountability。"}]}, {"num": 13, "segments": [{"type": "text", "text": "**Fairness** ＝輸出不 "}, {"type": "blank", "id": "18", "answer": "歧視", "aliases": ["歧視"], "hint": "第 1 字「歧」・約 2 字"}, {"type": "text", "text": "；**Inclusiveness** ＝身障與多元族群都能 "}, {"type": "blank", "id": "19", "answer": "使用", "aliases": ["使用"], "hint": "第 1 字「使」・約 2 字"}, {"type": "text", "text": "。"}]}, {"num": 14, "segments": [{"type": "text", "text": "三大風險 → 緩解：幻覺 → "}, {"type": "blank", "id": "20", "answer": "Citation", "aliases": ["Citation"], "hint": "第 1 字「C」・約 8 字"}, {"type": "text", "text": "check；提示詞注入 → 警覺外部來源＋權限邊界；過度依賴 → Human-in-the-"}, {"type": "blank", "id": "21", "answer": "loop", "aliases": ["loop", "Loop"], "hint": "第 1 字「l」・約 4 字"}, {"type": "text", "text": "。"}]}, {"num": 15, "segments": [{"type": "text", "text": "EDP 三把鎖：① Graph 權限繼承 ② Purview "}, {"type": "blank", "id": "22", "answer": "敏感度", "aliases": ["敏感度", "Sensitivity"], "hint": "第 1 字「敏」・約 3 字"}, {"type": "text", "text": "標籤繼承 ③ "}, {"type": "blank", "id": "23", "answer": "DLP", "aliases": ["DLP"], "hint": "第 1 字「D」・約 3 字"}, {"type": "text", "text": "資料外洩防護。"}]}, {"num": 16, "segments": [{"type": "text", "text": "從有敏感度標籤檔案**衍生**的新檔案會 "}, {"type": "blank", "id": "24", "answer": "自動", "aliases": ["自動", "自動繼承"], "hint": "第 1 字「自」・約 2 字"}, {"type": "text", "text": "繼承標籤。"}]}], "ch2": [{"num": 17, "segments": [{"type": "text", "text": "提示詞四要素 GCSE：Goal、Context、"}, {"type": "blank", "id": "25", "answer": "Source", "aliases": ["Source"], "hint": "第 1 字「S」・約 6 字"}, {"type": "text", "text": "、Expectations。"}]}, {"num": 18, "segments": [{"type": "text", "text": "模型選擇：Auto／Quick response／Think "}, {"type": "blank", "id": "26", "answer": "deeper", "aliases": ["deeper"], "hint": "第 1 字「d」・約 6 字"}, {"type": "text", "text": "；經管理員啟用的 Claude 同受 "}, {"type": "blank", "id": "27", "answer": "EDP", "aliases": ["EDP"], "hint": "第 1 字「E」・約 3 字"}, {"type": "text", "text": "保護。"}]}, {"num": 19, "segments": [{"type": "text", "text": "`/` 的三大限制：① 檔案須存 OneDrive／"}, {"type": "blank", "id": "28", "answer": "SharePoint", "aliases": ["SharePoint"], "hint": "第 1 字「S」・約 10 字"}, {"type": "text", "text": "② 加密或無權限檔案不會出現 ③ 只聚焦幾份文件時可改開 Copilot "}, {"type": "blank", "id": "29", "answer": "Notebook", "aliases": ["Notebook", "Notebooks", "Copilot Notebook"], "hint": "第 1 字「N」・約 8 字"}, {"type": "text", "text": "。"}]}, {"num": 20, "segments": [{"type": "text", "text": "Prompt Lab 循環：Explore → "}, {"type": "blank", "id": "30", "answer": "Save", "aliases": ["Save"], "hint": "第 1 字「S」・約 4 字"}, {"type": "text", "text": "→ Share → Refine；分享只分享「文字範本」。"}]}, {"num": 21, "segments": [{"type": "text", "text": "Scheduled Prompts 只能在 "}, {"type": "blank", "id": "31", "answer": "Web", "aliases": ["Web", "網頁", "網頁版"], "hint": "第 1 字「W」・約 3 字"}, {"type": "text", "text": "與 Desktop 版（**不含 Mobile**），且**不可**無人工核准自動對外寄信。"}]}, {"num": 22, "segments": [{"type": "text", "text": "Memory 與 Custom Instructions **都不適用於** "}, {"type": "blank", "id": "32", "answer": "Agents", "aliases": ["Agents", "Agent", "代理"], "hint": "第 1 字「A」・約 6 字"}, {"type": "text", "text": "。"}]}, {"num": 23, "segments": [{"type": "text", "text": "關閉「對話紀錄與工作洞察」後，"}, {"type": "blank", "id": "33", "answer": "30", "aliases": ["30"], "hint": "第 1 字「3」・約 2 字"}, {"type": "text", "text": "天內重開可恢復推斷記憶。"}]}, {"num": 24, "segments": [{"type": "text", "text": "敏感一次性草稿 → 用 "}, {"type": "blank", "id": "34", "answer": "Temporary", "aliases": ["Temporary", "暫時", "Temporary Chat"], "hint": "第 1 字「T」・約 9 字"}, {"type": "text", "text": "Chat；但 IT 在保留期間仍可合規存取。"}]}, {"num": 25, "segments": [{"type": "text", "text": "Copilot Notebook 存在使用者擁有的 SharePoint "}, {"type": "blank", "id": "35", "answer": "Embedded", "aliases": ["Embedded", "SharePoint Embedded"], "hint": "第 1 字「E」・約 8 字"}, {"type": "text", "text": "容器（管理中心顯示為 Loop）。"}]}, {"num": 26, "segments": [{"type": "text", "text": "Notebook 四大權限陷阱：① 對話 "}, {"type": "blank", "id": "36", "answer": "私密", "aliases": ["私密"], "hint": "第 1 字「私」・約 2 字"}, {"type": "text", "text": "隔離 ② 繼承原檔權限 ③ OneNote 須分享 "}, {"type": "blank", "id": "37", "answer": "整本筆記本", "aliases": ["整本筆記本", "整本", "整個筆記本"], "hint": "第 1 字「整」・約 5 字"}, {"type": "text", "text": "④ 不支援外部 "}, {"type": "blank", "id": "38", "answer": "訪客（Guest）", "aliases": ["訪客（Guest）", "訪客", "Guest", "外部訪客"], "hint": "第 1 字「訪」・約 9 字"}, {"type": "text", "text": "。"}]}], "ch3": [{"num": 27, "segments": [{"type": "text", "text": "要語意搜尋／地端檔案 → "}, {"type": "blank", "id": "39", "answer": "Synced", "aliases": ["Synced"], "hint": "第 1 字「S」・約 6 字"}, {"type": "text", "text": "Connector；地端需裝 Microsoft Graph Connector "}, {"type": "blank", "id": "40", "answer": "Agent", "aliases": ["Agent"], "hint": "第 1 字「A」・約 5 字"}, {"type": "text", "text": "。"}]}, {"num": 28, "segments": [{"type": "text", "text": "要即時資料／禁止落地索引 → "}, {"type": "blank", "id": "41", "answer": "Federated", "aliases": ["Federated"], "hint": "第 1 字「F」・約 9 字"}, {"type": "text", "text": "Connector，驗證用 MCP API＋"}, {"type": "blank", "id": "42", "answer": "OAuth 2.0", "aliases": ["OAuth 2.0", "OAuth2.0", "OAuth"], "hint": "第 1 字「O」・約 9 字"}, {"type": "text", "text": "。"}]}, {"num": 29, "segments": [{"type": "text", "text": "Excel 反灰三查：① 存雲端 ② "}, {"type": "blank", "id": "43", "answer": "AutoSave", "aliases": ["AutoSave", "自動儲存"], "hint": "第 1 字「A」・約 8 字"}, {"type": "text", "text": "= ON（不能被簽出 Checked-out）③ 轉成 Excel "}, {"type": "blank", "id": "44", "answer": "Table（Ctrl+T）", "aliases": ["Table（Ctrl+T）", "Table", "Ctrl+T", "Excel Table", "表格"], "hint": "第 1 字「T」・約 13 字"}, {"type": "text", "text": "（快捷鍵 `Ctrl+`"}, {"type": "blank", "id": "44a", "answer": "T", "aliases": ["T", "t"], "hint": "第 1 字「T」・約 1 字"}, {"type": "text", "text": "）。"}]}, {"num": 30, "segments": [{"type": "text", "text": "Coaching by Copilot 檢查三維度：語氣、清晰度、"}, {"type": "blank", "id": "45", "answer": "讀者感受", "aliases": ["讀者感受", "讀者"], "hint": "第 1 字「讀」・約 4 字"}, {"type": "text", "text": "；舊版 "}, {"type": "blank", "id": "46", "answer": "Legacy", "aliases": ["Legacy", "舊版"], "hint": "第 1 字「L」・約 6 字"}, {"type": "text", "text": "Outlook 不支援。"}]}, {"num": 31, "segments": [{"type": "text", "text": "Facilitator 只支援 "}, {"type": "blank", "id": "47", "answer": "排程", "aliases": ["排程"], "hint": "第 1 字「排」・約 2 字"}, {"type": "text", "text": "會議、全體公開；遲到想私下補進度用 "}, {"type": "blank", "id": "48", "answer": "側邊欄", "aliases": ["側邊欄"], "hint": "第 1 字「側」・約 3 字"}, {"type": "text", "text": "Copilot；會後看摘要與 `@提及` 用 Intelligent "}, {"type": "blank", "id": "49", "answer": "Recap", "aliases": ["Recap", "Intelligent Recap"], "hint": "第 1 字「R」・約 5 字"}, {"type": "text", "text": "。"}]}, {"num": 32, "segments": [{"type": "text", "text": "單一 Copilot "}, {"type": "blank", "id": "50", "answer": "Page", "aliases": ["Page", "Pages"], "hint": "第 1 字「P」・約 4 字"}, {"type": "text", "text": "可透過 Loop 讓外部訪客協作；Notebook 不行。"}]}], "ch4": [{"num": 33, "segments": [{"type": "text", "text": "五大預建代理：Analyst（跑 "}, {"type": "blank", "id": "51", "answer": "Python", "aliases": ["Python"], "hint": "第 1 字「P」・約 6 字"}, {"type": "text", "text": "）、Researcher、Writing Coach（改 "}, {"type": "blank", "id": "52", "answer": "既有", "aliases": ["既有", "已寫好的", "既有草稿"], "hint": "第 1 字「既」・約 2 字"}, {"type": "text", "text": "草稿）、Prompt Coach（只改寫**不** "}, {"type": "blank", "id": "53", "answer": "執行", "aliases": ["執行"], "hint": "第 1 字「執」・約 2 字"}, {"type": "text", "text": "）、Idea Coach（魔鬼代言人）。"}]}, {"num": 34, "segments": [{"type": "text", "text": "Custom Agent 最多掛載 "}, {"type": "blank", "id": "54", "answer": "20", "aliases": ["20"], "hint": "第 1 字「2」・約 2 字"}, {"type": "text", "text": "個知識來源。"}]}, {"num": 35, "segments": [{"type": "text", "text": "Cowork **預設** "}, {"type": "blank", "id": "55", "answer": "關閉", "aliases": ["關閉"], "hint": "第 1 字「關」・約 2 字"}, {"type": "text", "text": "，按用量消耗 Copilot "}, {"type": "blank", "id": "56", "answer": "Credits", "aliases": ["Credits"], "hint": "第 1 字「C」・約 7 字"}, {"type": "text", "text": "。"}]}, {"num": 36, "segments": [{"type": "text", "text": "四大安全控制：軟暫停、"}, {"type": "blank", "id": "57", "answer": "硬", "aliases": ["硬"], "hint": "第 1 字「硬」・約 1 字"}, {"type": "text", "text": "暫停、強制審查閘門、瀏覽器接手（遇 MFA、CAPTCHA、"}, {"type": "blank", "id": "58", "answer": "付款", "aliases": ["付款"], "hint": "第 1 字「付」・約 2 字"}, {"type": "text", "text": "）。"}]}, {"num": 37, "segments": [{"type": "text", "text": "Skills 路徑：`/Documents/Cowork/skills/<name>/`"}, {"type": "blank", "id": "59", "answer": "SKILL.md", "aliases": ["SKILL.md", "SKILL"], "hint": "第 1 字「S」・約 8 字"}, {"type": "text", "text": "；上限 "}, {"type": "blank", "id": "60", "answer": "50", "aliases": ["50"], "hint": "第 1 字「5」・約 2 字"}, {"type": "text", "text": "個；SKILL.md ≤ "}, {"type": "blank", "id": "60a", "answer": "1", "aliases": ["1"], "hint": "第 1 字「1」・約 1 字"}, {"type": "text", "text": " MB；最多 "}, {"type": "blank", "id": "60b", "answer": "20", "aliases": ["20"], "hint": "第 1 字「2」・約 2 字"}, {"type": "text", "text": " 附件；總 ≤ "}, {"type": "blank", "id": "60c", "answer": "10", "aliases": ["10"], "hint": "第 1 字「1」・約 2 字"}, {"type": "text", "text": " MB；Mobile "}, {"type": "blank", "id": "60d", "answer": "不", "aliases": ["不", "不支援", "無法"], "hint": "第 1 字「不」・約 1 字"}, {"type": "text", "text": " 支援。"}]}, {"num": 38, "segments": [{"type": "text", "text": "Skill Report 四維各 25 分：Trigger clarity、Instruction specificity、Scope boundaries、"}, {"type": "blank", "id": "61", "answer": "Robustness", "aliases": ["Robustness"], "hint": "第 1 字「R」・約 10 字"}, {"type": "text", "text": "。"}]}, {"num": 39, "segments": [{"type": "text", "text": "GCC：執行前先顯示 "}, {"type": "blank", "id": "62", "answer": "完整計畫", "aliases": ["完整計畫", "Plan"], "hint": "第 1 字「完」・約 4 字"}, {"type": "text", "text": "、且無法留 Comments。"}]}]}, "selfChecks": ["我能用一句話解釋 Graph 與 LLM 的分工", "我能分辨 Fairness 與 Inclusiveness", "我能寫出一個 GCSE 四要素提示詞", "我能說出 Notebook 的 4 個權限陷阱", "我能 10 秒判斷 Synced vs. Federated", "我能用 Excel 三查找出按鈕反灰原因", "我能說出 5 大預建代理各一個使用情境", "我能說出 Cowork 4 大安全控制"], "cheatSheet": [{"topic": "**更名**", "mantra": "「M365 Copilot」除非談授權 → 當產品 Microsoft Copilot"}, {"topic": "**雙重接地**", "mantra": "Prompt → Graph 前 → LLM → Graph 後 → 回應＋引用"}, {"topic": "**四大體驗**", "mantra": "想（Chat）→ 做（Apps）→ 託（Cowork）→ 量產（Agents）"}, {"topic": "**EDP**", "mantra": "免費 Entra ID 與付費**都有**、都不訓練模型；Bing 不受 EU 邊界但也不訓練"}, {"topic": "**權限**", "mantra": "你看不到 → Copilot 也不說；衍生檔**繼承**敏感度標籤"}, {"topic": "**RAI**", "mantra": "Fairness＝不歧視｜Inclusiveness＝無障礙｜Transparency＝引用｜Accountability＝人負責"}, {"topic": "**三風險**", "mantra": "幻覺→引用查核｜注入→權限＋核准｜依賴→人工覆核"}, {"topic": "**提示詞**", "mantra": "GCSE：Goal / Context / Source / Expectations"}, {"topic": "**`/`**", "mantra": "只找雲端（OneDrive/SharePoint）＋有權限＋未加密"}, {"topic": "**排程提示**", "mantra": "Web/Desktop only、不含 Mobile、不可自動寄外信"}, {"topic": "**記憶**", "mantra": "Memory & 自訂指令**不適用 Agents**；關閉後 30 天內可恢復；敏感 → Temporary Chat"}, {"topic": "**Notebook**", "mantra": "私密對話｜繼承權限｜OneNote 整本｜**無外部訪客**"}, {"topic": "**Pages**", "mantra": "Loop 共編、**可外部訪客**"}, {"topic": "**連接器**", "mantra": "語意／地端 → **Synced**（＋Connector Agent）｜即時／不落地 → **Federated**（MCP＋OAuth 2.0）"}, {"topic": "**Excel 反灰**", "mantra": "雲端 → AutoSave（未簽出）→ `Ctrl+T` Table（無合併、無空標題、無小計）"}, {"topic": "**Outlook**", "mantra": "Legacy 不支援；Coaching＝語氣／清晰／讀者感受"}, {"topic": "**會議**", "mantra": "Facilitator＝排程會議＋公開｜側邊欄＝會中私密｜Recap＝會後＋@提及"}, {"topic": "**五代理**", "mantra": "Analyst＝Python｜Researcher＝深度報告｜Writing＝改既有稿｜Prompt＝只改不做｜Idea＝唱反調"}, {"topic": "**自訂代理**", "mantra": "限定知識庫（≤ 20 來源）＋規模化分發"}, {"topic": "**Cowork**", "mantra": "預設關、耗 Credits｜軟停＝做完這步｜硬停＝立刻｜中高風險必停核准｜MFA/CAPTCHA/付款交還人"}, {"topic": "**Skills**", "mantra": "`/Documents/Cowork/skills/<name>/SKILL.md`｜50 個｜1 MB｜20 附件｜10 MB｜Mobile ✗｜四維各 25"}, {"topic": "**GCC**", "mantra": "先看完整計畫＋不能留評論"}, {"topic": "**答題法**", "mantra": "先看最後一句 → 找觸發字（權限／即時／公開私密／授權／不可逆）→ 刪「完全交給 AI」選項"}], "totalBlanks": 67}, "extras": {"labGames": {"M01": {"options": ["Copilot Chat", "Copilot in M365 Apps", "Copilot Cowork", "Agents"], "items": [{"id": "1a-1", "prompt": "1. 剛開完會拿到兩份各 30 頁的廠商合約，想在 1 分鐘內快速比較付款條件差異。", "answer": "Copilot Chat", "explain": "跨文件快速比較問答，屬於對話式思考中樞（Think with Chat）。"}, {"id": "1a-2", "prompt": "2. 已經在 PowerPoint 打開提案簡報，想在現有第 5 頁後面直接依據一份 Word 企劃新增三張投影片。", "answer": "Copilot in M365 Apps", "explain": "鎖定當前已開啟之 PPT 畫布進行內容生成（Create in Apps）。"}, {"id": "1a-3", "prompt": "3. 業務主管需要每週五自動彙整本週 CRM 與郵件客訴、生成週報存到 OneDrive、並寄信通知區域經理（寄前需審核）。", "answer": "Copilot Cowork", "explain": "跨 App 多步驟委派執行，並於寄信前觸發強制審查閘門（Delegate to Cowork）。"}, {"id": "1a-4", "prompt": "4. 人資部門希望做一個只能依據《2026 員工手冊》與 5 份請假規範回答的問答小幫手，發布給全公司 500 名員工使用。", "answer": "Agents", "explain": "嚴格限定知識庫（≤ 20 來源）並標準化規模分發（Scale with Agents）。"}]}, "M02": {"items": [{"id": "2b-1", "prompt": "1. 在 Settings > Personalization 設定好「一律用繁體中文條列回答」的自訂指令後，開啟 Researcher 或 Analyst 代理也會自動套用該規則。", "answer": "X", "explain": "錯誤（X）：Memory 與 Custom Instructions 目前皆「不適用於 Agents」。"}, {"id": "2b-2", "prompt": "2. 在行動版（Mobile）Copilot App 中可以隨時建立並管理每週一早上的 Scheduled Prompts。", "answer": "X", "explain": "錯誤（X）：Scheduled Prompts 僅限 Web 與 Desktop 版，不含 Mobile。"}, {"id": "2b-3", "prompt": "3. 將 Copilot Notebook 分享給同部門同事後，對方除了看到參考文件，也能看到我先前在該筆記本中的提問歷史紀錄。", "answer": "X", "explain": "錯誤（X）：Notebook 內每位成員的 Copilot 對話紀錄彼此私密隔離。"}, {"id": "2b-4", "prompt": "4. 若專案筆記本需要引入某份 OneNote 頁面，只分享該單一 OneNote 頁面給同事即可讓對方讀取。", "answer": "X", "explain": "錯誤（X）：必須分享「整個 OneNote 筆記本」，僅分享單一頁面無效。"}]}, "M03": {"items": [{"id": "3a-1", "prompt": "情境一：法務要求 ServiceNow 即時客服工單不可複製到 Microsoft Graph 建立索引，但主管要在 Copilot 查詢最新進度。應選 Synced 還是 Federated？驗證機制為何？", "answer": "Federated Connector（聯邦連接器），透過 MCP API ＋ OAuth 2.0 即時查詢，資料不落地索引。"}, {"id": "3a-2", "prompt": "情境二：公司地端機房有一套舊版檔案伺服器存著 10 年 SOP，需要讓 Copilot 支援語意搜尋。應選哪種連接器？還需額外安裝哪個元件？", "answer": "Synced Connector（同步連接器），且需於地端部署 Microsoft Graph Connector Agent。"}, {"id": "3a-3", "prompt": "情境三：財務實習生把存於 SharePoint 的 Q4_Sales.xlsx 簽出（Checked-out）編輯，資料已轉成 Ctrl+T 表格且有付費授權，為何 Copilot 還是無法點選？", "answer": "檔案處於 SharePoint 簽出（Checked-out）狀態會導致 AutoSave 關閉，違反 Excel 三大硬性前提之二。"}, {"id": "3a-4", "prompt": "情境四：總經理在週會第 35 分鐘才剛上線，想低調知道目前決議，同時希望會後能直接跳轉到「有人提到總經理名字」的會議片段。分別用哪兩個工具？", "answer": "會中低調補進度：Teams 側邊欄 Copilot（Real-time catchup，僅自己可見）；會後跳轉點名片段：智慧摘要（Intelligent Recap）的個人化 @提及 標記。"}]}, "M04": {"agentOptions": ["Analyst", "Researcher", "Writing Coach", "Prompt Coach", "Idea Coach"], "agentItems": [{"id": "4a-1", "prompt": "(a) 將 3 份乾淨的區域銷售 CSV 進行異常值統計並跑 Python 畫出趨勢圖", "answer": "Analyst", "explain": "Analyst 專責跑 Python 深度數據分析與圖表（需乾淨表格）。"}, {"id": "4a-2", "prompt": "(b) 新手不會寫結構化指令，想把 15 字想法改寫成標準提示詞範本給團隊複用", "answer": "Prompt Coach", "explain": "Prompt Coach 只負責改寫並優化提示詞，不直接執行任務。"}, {"id": "4a-3", "prompt": "(c) 整合公司內部過往簡報與公開新聞，產出 10 頁附引用來源的競品分析報告", "answer": "Researcher", "explain": "Researcher 結合 Work IQ 與公開網頁進行多步驟深度調研並附引用。"}, {"id": "4a-4", "prompt": "(d) 已經寫好給董事長的道歉信草稿，想確認語氣是否太強硬、段落是否流暢", "answer": "Writing Coach", "explain": "Writing Coach 針對「既有草稿」優化語氣、結構與流暢度。"}, {"id": "4a-5", "prompt": "(e) 準備向創投提案，想先請 AI 扮演反對派挑毛病並做 SWOT 壓力測試", "answer": "Idea Coach", "explain": "Idea Coach 扮演魔鬼代言人（Devil's advocate）進行壓力測試。"}], "safetyItems": [{"id": "4a-s1", "prompt": "緊急處置 1：發現 Cowork 抓錯季報年份、正在草擬錯誤的財務分析，想立刻中止該步驟避免浪費 Copilot Credits，應按什麼？", "options": ["軟暫停（Pause - soft）", "硬暫停（Pause - hard）"], "answer": "硬暫停（Pause - hard）", "explain": "硬暫停會立即中斷正在執行到一半的步驟，適合錯誤時緊急止血。"}, {"id": "4a-s2", "prompt": "緊急處置 2：Cowork 執行跨站採購比價的瀏覽器任務時，網站跳出 CAPTCHA 驗證與 MFA 驗證，系統會如何處理？", "options": ["觸發瀏覽器接手（Browser Hand-off）交還人類", "自動嘗試辨識圖形並繞過驗證"], "answer": "觸發瀏覽器接手（Browser Hand-off）交還人類", "explain": "遇 MFA、CAPTCHA 或付款確認時，Cowork 絕不嘗試破解，必交還使用者手動完成。"}]}}, "wizardScenarios": [{"id": "w1", "label": "Excel 按鈕反灰", "trigger": "grayed out / unavailable / Excel 無法點選 Copilot", "solution": "依序檢查三大硬性前提：① 檔案存於 OneDrive／SharePoint（非本機）→ ② AutoSave = ON（未處於 SharePoint 簽出 Checked-out）→ ③ 格式化為 Excel Table（Ctrl+T，單一標題列、無空白標題、無合併、無小計）。", "avoid": "排除「直接叫 Analyst 讀本機未格式化檔案」或「忽略 Checked-out 狀態」。"}, {"id": "w2", "label": "即時查 CRM／禁止索引", "trigger": "real-time / without indexing / CRM 商機 / IT 工單", "solution": "選用 Federated Connector（聯邦連接器），透過 MCP API ＋ OAuth 2.0 即時查詢外部系統，不寫入 Microsoft Graph 索引。", "avoid": "排除 Synced Connector（會定期爬取並寫入 Graph 建立語意索引）。"}, {"id": "w3", "label": "地端檔案＋語意搜尋", "trigger": "on-premises / semantic search / SOP 知識庫", "solution": "選用 Synced Connector（同步連接器），並於地端部署 Microsoft Graph Connector Agent，定期爬取內容與 ACL 寫入 Graph 建語意索引。", "avoid": "排除 Federated Connector（不支援語意索引，且地端檔案須配 Connector Agent）。"}, {"id": "w4", "label": "開會遲到私下追進度", "trigger": "privately / only you can see / 遲到補進度", "solution": "使用 Teams 側邊欄 Copilot（Real-time catchup）：會中即時補進度，對話僅提問者本人可見，不打擾全場。", "avoid": "絕對排除 @Facilitator（全體公開可見）與 Intelligent Recap（會後才能看）。"}, {"id": "w5", "label": "外部訪客（Guest）協作", "trigger": "external partner / guest / 跨租戶協作", "solution": "使用 Copilot Pages（基於 Microsoft Loop 元件，單一 Page 可透過跨租戶訪客權限分享共編）。", "avoid": "排除 Copilot Notebooks（嚴格僅限組織內部成員，不支援外部 Guest）與 Scheduled Prompts。"}, {"id": "w6", "label": "改既有草稿 vs. 改提示詞", "trigger": "existing draft vs. rewrite my prompt", "solution": "潤飾「既有草稿」選 Writing Coach；把模糊想法改寫成結構化提示詞範本（且不執行任務）選 Prompt Coach。", "avoid": "Prompt Coach 絕不會直接執行任務；Writing Coach 不從零查詢內部 CRM 寫報告。"}, {"id": "w7", "label": "免費版 Entra ID 有無 EDP", "trigger": "Entra ID / Basic / 免費版 / 機密外洩疑慮", "solution": "免費版 Entra ID Copilot Chat 同樣享有 EDP（企業資料保護），提示詞與回應絕不訓練模型；缺的是跨組織自動 Work IQ 檢索，且受 Fair use limits 限制。", "avoid": "排除「免費版就會拿公司資料訓練 AI」或「免費版能自動搜全公司 SharePoint」。"}, {"id": "w8", "label": "Cowork 遇 MFA / 寄信", "trigger": "irreversible / send on behalf / MFA / CAPTCHA / 付款", "solution": "寄信・排程・Teams 發文前觸發強制審查閘門（Approval Gate）等待人工核准；遇 MFA、CAPTCHA 或付款時觸發瀏覽器接手（Browser Hand-off）交還人類。", "avoid": "永遠刪除「完全交給 AI 自動寄出」或「AI 自動破解驗證碼」的選項。"}, {"id": "w9", "label": "限定 20 份文件團隊問答", "trigger": "restrict answers to specific documents / 規模化分發", "solution": "打造 Custom Agent（Agent Builder / Copilot Studio），限定知識庫（最多 20 個來源）並固化 SOP 分發給全團隊；個人／內部小組研究則可用 Copilot Notebook。", "avoid": "排除 Memory / Custom Instructions（兩者都不適用於 Agents）。"}, {"id": "w10", "label": "敏感情境不想進 Memory", "trigger": "sensitive draft / 不寫入 Memory / 合規稽核", "solution": "開啟 Temporary Chat（暫時對話）：對話不寫入 Memory 也不用於個人化推斷，但 IT 管理員在法定保留期間仍可依合規存取。", "avoid": "排除「在對話中打字請 AI 不要記住」或以為 Temporary Chat 連 IT 合規稽核都看不到。"}]}}</script>
+  <script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "ab730_textbook_v2";
+  const DATA = JSON.parse(document.getElementById("handout-data").textContent);
+
+  const FONT_STEPS = [17, 19, 21, 23];
+  const defaultState = {
+    fontSize: 19,
+    blanks: {},
+    blankTapMode: true,
+    selfChecks: {},
+    modChecks: {},
+    labChecklists: {},
+    labQuizAnswers: {},
+    masteredTerms: {},
+    cheatMasked: false,
+    wizardActiveId: DATA.extras.wizardScenarios[0].id
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      return Object.assign(structuredClone(defaultState), JSON.parse(raw));
+    } catch (_) {
+      return structuredClone(defaultState);
+    }
+  }
+
+  let state = loadState();
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function applyFontSize() {
+    const idx = FONT_STEPS.indexOf(state.fontSize);
+    const size = idx === -1 ? 19 : state.fontSize;
+    state.fontSize = size;
+    document.documentElement.style.setProperty("--base-font-size", size + "px");
+    document.getElementById("fontSizeLabel").textContent = size + "px";
+    document.getElementById("btnFontDec").disabled = size <= FONT_STEPS[0];
+    document.getElementById("btnFontInc").disabled = size >= FONT_STEPS[FONT_STEPS.length - 1];
+  }
+  applyFontSize();
+
+  document.getElementById("btnFontDec").addEventListener("click", () => {
+    const idx = FONT_STEPS.indexOf(state.fontSize);
+    if (idx > 0) {
+      state.fontSize = FONT_STEPS[idx - 1];
+      saveState();
+      applyFontSize();
+    }
+  });
+  document.getElementById("btnFontInc").addEventListener("click", () => {
+    const idx = FONT_STEPS.indexOf(state.fontSize);
+    if (idx < FONT_STEPS.length - 1) {
+      state.fontSize = FONT_STEPS[idx + 1];
+      saveState();
+      applyFontSize();
+    }
+  });
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderMdInline(text) {
+    if (!text) return "";
+    const pattern = /(`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+    let out = "";
+    let last = 0;
+    let m;
+    while ((m = pattern.exec(text)) !== null) {
+      out += formatSimple(text.slice(last, m.index));
+      const tok = m[0];
+      if (tok.startsWith("`")) {
+        out += '<code class="inline-code">' + escapeHtml(tok.slice(1, -1)) + "</code>";
+      } else {
+        const ml = tok.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (ml) {
+          out += `<a href="${escapeHtml(ml[2])}" target="_blank" rel="noopener noreferrer">${formatSimple(ml[1])}</a>`;
+        } else {
+          out += escapeHtml(tok);
+        }
+      }
+      last = pattern.lastIndex;
+    }
+    out += formatSimple(text.slice(last));
+    return out;
+  }
+
+  function formatSimple(plain) {
+    return escapeHtml(plain)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  }
+
+  function normalizeAns(str) {
+    return String(str || "")
+      .trim()
+      .replace(/[\u3000\s]+/g, " ")
+      .replace(/[–—]/g, "-")
+      .replace(/^[`"'「『]+|[`"'」』]+$/g, "")
+      .toLowerCase();
+  }
+
+  function isBlankCorrect(blankObj, val) {
+    const u = normalizeAns(val);
+    if (!u) return false;
+    return blankObj.aliases.some((a) => normalizeAns(a) === u);
+  }
+
+  // -------------------------------------------------------------------------
+  // 1. Scroll Progress & Scroll-Spy TOC
+  // -------------------------------------------------------------------------
+  const tocSidebar = document.getElementById("tocSidebar");
+  const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+  const sections = tocLinks
+    .map((lnk) => document.querySelector(lnk.getAttribute("href")))
+    .filter(Boolean);
+
+  function updateScroll() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? Math.min(100, Math.max(0, (scrollTop / docH) * 100)) : 0;
+    document.getElementById("readProgress").style.width = pct.toFixed(1) + "%";
+
+    let currentId = sections[0] ? sections[0].id : "";
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= 110) currentId = sec.id;
+    }
+    tocLinks.forEach((lnk) => {
+      lnk.classList.toggle("active", lnk.getAttribute("href") === "#" + currentId);
+    });
+  }
+
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
+
+  document.getElementById("btnMobileToc").addEventListener("click", () => {
+    tocSidebar.classList.toggle("open");
+  });
+  tocLinks.forEach((lnk) => {
+    lnk.addEventListener("click", () => tocSidebar.classList.remove("open"));
+  });
+
+  // -------------------------------------------------------------------------
+  // 2. Inline Term Popover
+  // -------------------------------------------------------------------------
+  const termMap = Object.fromEntries(DATA.glossary.terms.map((t) => [t.id, t]));
+  const popover = document.getElementById("termPopover");
+
+  function openTermPopover(termId, anchorEl) {
+    const t = termMap[termId];
+    if (!t) return;
+    document.getElementById("tpTitle").innerHTML = `${renderMdInline(t.en)} <span style="font-weight:500;color:#526071;">（${escapeHtml(t.zh)}）</span>`;
+    document.getElementById("tpBody").innerHTML = `
+      <div style="margin-bottom:6px;"><strong>🏫 校園比喻：</strong>${renderMdInline(t.analogy)}</div>
+      <div><strong>🎯 考題提示：</strong>${renderMdInline(t.tip)}</div>
+    `;
+    popover.classList.remove("hidden");
+    const rect = anchorEl.getBoundingClientRect();
+    const top = Math.min(window.innerHeight - 200, Math.max(62, rect.bottom + 8));
+    const left = Math.min(window.innerWidth - 355, Math.max(12, rect.left));
+    popover.style.top = top + "px";
+    popover.style.left = left + "px";
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".term-tip");
+    if (btn) {
+      e.stopPropagation();
+      openTermPopover(btn.dataset.term, btn);
+      return;
+    }
+    if (!popover.contains(e.target)) {
+      popover.classList.add("hidden");
+    }
+  });
+  document.getElementById("tpClose").addEventListener("click", () => popover.classList.add("hidden"));
+
+  // -------------------------------------------------------------------------
+  // 3. Chapter-Embedded Blanks (67 Blanks)
+  // -------------------------------------------------------------------------
+  const allBlanksList = [];
+  Object.values(DATA.handbook.byChapter).forEach((qlist) => {
+    qlist.forEach((it) => it.segments.forEach((s) => { if (s.type === "blank") allBlanksList.push(s); }));
+  });
+  const blankMap = Object.fromEntries(allBlanksList.map((b) => [b.id, b]));
+
+  function updateBlankProgress() {
+    const done = allBlanksList.filter((b) => isBlankCorrect(b, state.blanks[b.id] || "")).length;
+    document.getElementById("tocBlankProgress").textContent = `隨堂填空：${done} / ${allBlanksList.length}`;
+  }
+
+  const chapterShowAns = {};
+  const chapterGraded = {};
+  const activeBlankByChapter = {};
+
+  function getChapterWordBank(chId, items) {
+    const unique = [];
+    const seen = new Set();
+    items.forEach((it) => {
+      it.segments.forEach((seg) => {
+        if (seg.type === "blank" && !seen.has(seg.answer)) {
+          seen.add(seg.answer);
+          unique.push(seg.answer);
+        }
+      });
+    });
+    return unique
+      .map((word, idx) => ({
+        word,
+        score: ((idx * 37 + chId.charCodeAt(0) * 13 + word.length * 19) % 97)
+      }))
+      .sort((a, b) => a.score - b.score)
+      .map((x) => x.word);
+  }
+
+  function renderChapterBlanks(chId) {
+    const mount = document.querySelector(`[data-blank-chapter="${chId}"]`);
+    if (!mount) return;
+    const items = DATA.handbook.byChapter[chId] || [];
+    const showAns = !!chapterShowAns[chId];
+    const graded = !!chapterGraded[chId];
+
+    const chBlankSegs = [];
+    items.forEach((it) => it.segments.forEach((s) => { if (s.type === "blank") chBlankSegs.push(s); }));
+    if (!activeBlankByChapter[chId] || !chBlankSegs.some((s) => s.id === activeBlankByChapter[chId])) {
+      const firstOpen = chBlankSegs.find((s) => !isBlankCorrect(s, state.blanks[s.id] || "")) || chBlankSegs[0];
+      activeBlankByChapter[chId] = firstOpen ? firstOpen.id : null;
+    }
+
+    let wordBankHtml = "";
+    if (state.blankTapMode) {
+      const bankWords = getChapterWordBank(chId, items);
+      const chips = bankWords
+        .map((w) => {
+          const allUsed = chBlankSegs
+            .filter((s) => s.answer === w)
+            .every((s) => isBlankCorrect(s, state.blanks[s.id] || ""));
+          return `<button type="button" class="word-chip ${allUsed ? "used" : ""}" data-word="${escapeHtml(w)}">${escapeHtml(w)}</button>`;
+        })
+        .join("");
+      wordBankHtml = `<div class="word-bank"><span class="word-bank-label">👇 點空格再點字卡填入：</span>${chips}</div>`;
+    }
+
+    const rowsHtml = items
+      .map((item) => {
+        const segsHtml = item.segments
+          .map((seg) => {
+            if (seg.type === "text") return renderMdInline(seg.text);
+            const val = state.blanks[seg.id] || "";
+            const ok = isBlankCorrect(seg, val);
+            const hasVal = val.trim().length > 0;
+            let cls = "blank-input";
+            if (seg.answer.length <= 4) cls += " short";
+            if (hasVal && ok) cls += " is-correct";
+            else if (hasVal && graded && !ok) cls += " is-wrong";
+            if (state.blankTapMode && activeBlankByChapter[chId] === seg.id && !ok) cls += " is-active-slot";
+
+            const tag = /^\d+$/.test(seg.id) ? `(${seg.id})` : "";
+            const pill = showAns
+              ? `<span class="ans-pill ok">${escapeHtml(seg.answer)}</span>`
+              : hasVal && ok
+                ? `<span class="ans-pill ok">✓</span>`
+                : graded && hasVal && !ok
+                  ? `<span class="ans-pill ng">✗ ${escapeHtml(seg.answer)}</span>`
+                  : "";
+
+            return `<span style="display:inline-flex;align-items:center;gap:3px;">
+              <input class="${cls}" type="text" data-blank="${escapeHtml(seg.id)}" value="${escapeHtml(val)}" placeholder="${tag || "..."}" aria-label="填空 ${escapeHtml(seg.id)}" />
+              <button type="button" class="btn-mini-hint" data-hint="${escapeHtml(seg.id)}">?</button>
+              ${pill}
+            </span>`;
+          })
+          .join("");
+        return `<div class="blank-row"><span class="blank-qnum">${item.num}.</span>${segsHtml}</div>`;
+      })
+      .join("");
+
+    mount.innerHTML = `
+      <div class="blanks-head">
+        <span class="blanks-head-title">✏️ 本章隨堂填空筆記（答對自動亮綠）</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="tool-btn" data-toggle-tap="${chId}">${state.blankTapMode ? "⌨️ 改用手打" : "🃏 字卡點選"}</button>
+          <button type="button" class="tool-btn" data-grade="${chId}">批改本章</button>
+          <button type="button" class="tool-btn" data-toggle-ans="${chId}">${showAns ? "隱藏解答" : "顯示解答"}</button>
+        </div>
+      </div>
+      ${wordBankHtml}
+      ${rowsHtml}
+    `;
+
+    mount.querySelectorAll("[data-blank]").forEach((inp) => {
+      inp.addEventListener("focus", () => {
+        activeBlankByChapter[chId] = inp.dataset.blank;
+        mount.querySelectorAll(".blank-input").forEach((el) => el.classList.remove("is-active-slot"));
+        if (state.blankTapMode && !isBlankCorrect(blankMap[inp.dataset.blank], inp.value)) {
+          inp.classList.add("is-active-slot");
+        }
+      });
+      inp.addEventListener("input", () => {
+        const bid = inp.dataset.blank;
+        state.blanks[bid] = inp.value;
+        saveState();
+        const ok = isBlankCorrect(blankMap[bid], inp.value);
+        inp.classList.toggle("is-correct", ok);
+        inp.classList.remove("is-wrong");
+        updateBlankProgress();
+      });
+    });
+
+    mount.querySelectorAll("[data-word]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        let targetId = activeBlankByChapter[chId];
+        if (!targetId || isBlankCorrect(blankMap[targetId], state.blanks[targetId] || "")) {
+          const nextOpen = chBlankSegs.find((s) => !isBlankCorrect(s, state.blanks[s.id] || ""));
+          targetId = nextOpen ? nextOpen.id : (chBlankSegs[0] ? chBlankSegs[0].id : null);
+        }
+        if (!targetId) return;
+        state.blanks[targetId] = chip.dataset.word;
+        saveState();
+        const nextUnsolved = chBlankSegs.find((s) => s.id !== targetId && !isBlankCorrect(s, state.blanks[s.id] || ""));
+        activeBlankByChapter[chId] = nextUnsolved ? nextUnsolved.id : targetId;
+        chapterGraded[chId] = true;
+        renderChapterBlanks(chId);
+        updateBlankProgress();
+      });
+    });
+
+    mount.querySelector(`[data-toggle-tap="${chId}"]`).addEventListener("click", () => {
+      state.blankTapMode = !state.blankTapMode;
+      saveState();
+      ["unit0", "ch1", "ch2", "ch3", "ch4"].forEach(renderChapterBlanks);
+    });
+
+    mount.querySelectorAll("[data-hint]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const b = blankMap[btn.dataset.hint];
+        if (b) btn.textContent = b.hint;
+      });
+    });
+
+    mount.querySelector(`[data-grade="${chId}"]`).addEventListener("click", () => {
+      chapterGraded[chId] = true;
+      renderChapterBlanks(chId);
+    });
+    mount.querySelector(`[data-toggle-ans="${chId}"]`).addEventListener("click", () => {
+      chapterShowAns[chId] = !chapterShowAns[chId];
+      renderChapterBlanks(chId);
+    });
+  }
+
+  ["unit0", "ch1", "ch2", "ch3", "ch4"].forEach(renderChapterBlanks);
+  updateBlankProgress();
+
+  // -------------------------------------------------------------------------
+  // 4. Inline Lab Mini-Quizzes, Track Tabs & Checklists
+  // -------------------------------------------------------------------------
+  function renderMiniQuiz(modId) {
+    const mount = document.querySelector(`[data-quiz-mod="${modId}"]`);
+    if (!mount) return;
+    const game = DATA.extras.labGames[modId];
+    if (!game) return;
+
+    if (modId === "M01") {
+      mount.innerHTML = `<strong>🎮 隨堂小練：為這 4 個需求選對體驗模式</strong>` +
+        game.items.map((it) => {
+          const val = state.labQuizAnswers[it.id] || "";
+          const fb = val
+            ? val === it.answer
+              ? `<div class="mini-fb ok">✓ 答對了！${escapeHtml(it.explain)}</div>`
+              : `<div class="mini-fb ng">✗ 再試試看：${escapeHtml(it.explain)}</div>`
+            : "";
+          return `<div class="mini-q-item">
+            <div style="margin-bottom:6px;">${escapeHtml(it.prompt)}</div>
+            <select data-qsel="${it.id}" style="padding:5px 9px;border-radius:7px;border:1px solid #cbd5e1;font-family:inherit;">
+              <option value="">-- 請選擇 --</option>
+              ${game.options.map((op) => `<option value="${escapeHtml(op)}" ${val === op ? "selected" : ""}>${escapeHtml(op)}</option>`).join("")}
+            </select>${fb}
+          </div>`;
+        }).join("");
+    } else if (modId === "M02") {
+      mount.innerHTML = `<strong>🎮 Lab 2B｜O / X 權限與隱私診斷（點選判斷）</strong>` +
+        game.items.map((it) => {
+          const val = state.labQuizAnswers[it.id] || "";
+          const fb = val
+            ? val === it.answer
+              ? `<div class="mini-fb ok">✓ ${escapeHtml(it.explain)}</div>`
+              : `<div class="mini-fb ng">✗ ${escapeHtml(it.explain)}</div>`
+            : "";
+          return `<div class="mini-q-item">
+            <div style="margin-bottom:6px;">${escapeHtml(it.prompt)}</div>
+            <button type="button" class="tool-btn ${val === "O" ? "primary" : ""}" data-qbtn="${it.id}" data-val="O">⭕ O</button>
+            <button type="button" class="tool-btn ${val === "X" ? "primary" : ""}" data-qbtn="${it.id}" data-val="X">❌ X</button>
+            ${fb}
+          </div>`;
+        }).join("");
+    } else if (modId === "M03") {
+      mount.innerHTML = `<strong>🎮 Lab 3A｜企業 IT 急診室（點擊翻牌看診斷）</strong>` +
+        game.items.map((it) => {
+          const rev = !!state.labQuizAnswers[it.id];
+          return `<div class="mini-q-item">
+            <div style="margin-bottom:6px;">${escapeHtml(it.prompt)}</div>
+            <button type="button" class="tool-btn" data-qflip="${it.id}">${rev ? "🙈 收合診斷" : "🔍 看診斷解析"}</button>
+            ${rev ? `<div class="mini-fb info">${escapeHtml(it.answer)}</div>` : ""}
+          </div>`;
+        }).join("");
+    } else if (modId === "M04") {
+      mount.innerHTML = `<strong>🎮 Lab 4A｜五大代理點將 ＋ Cowork 安全處置</strong>` +
+        game.agentItems.map((it) => {
+          const val = state.labQuizAnswers[it.id] || "";
+          const fb = val
+            ? val === it.answer
+              ? `<div class="mini-fb ok">✓ ${escapeHtml(it.explain)}</div>`
+              : `<div class="mini-fb ng">✗ ${escapeHtml(it.explain)}</div>`
+            : "";
+          return `<div class="mini-q-item">
+            <div style="margin-bottom:6px;">${escapeHtml(it.prompt)}</div>
+            <select data-qsel="${it.id}" style="padding:5px 9px;border-radius:7px;border:1px solid #cbd5e1;font-family:inherit;">
+              <option value="">-- 選擇預建代理 --</option>
+              ${game.agentOptions.map((op) => `<option value="${escapeHtml(op)}" ${val === op ? "selected" : ""}>${escapeHtml(op)}</option>`).join("")}
+            </select>${fb}
+          </div>`;
+        }).join("") +
+        game.safetyItems.map((it) => {
+          const val = state.labQuizAnswers[it.id] || "";
+          const fb = val
+            ? val === it.answer
+              ? `<div class="mini-fb ok">✓ ${escapeHtml(it.explain)}</div>`
+              : `<div class="mini-fb ng">✗ ${escapeHtml(it.explain)}</div>`
+            : "";
+          return `<div class="mini-q-item">
+            <div style="margin-bottom:6px;">${escapeHtml(it.prompt)}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${it.options.map((op) => `<button type="button" class="tool-btn ${val === op ? "primary" : ""}" data-qbtn="${it.id}" data-val="${escapeHtml(op)}">${escapeHtml(op)}</button>`).join("")}
+            </div>${fb}
+          </div>`;
+        }).join("");
+    }
+
+    mount.querySelectorAll("[data-qsel]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        state.labQuizAnswers[sel.dataset.qsel] = sel.value;
+        saveState();
+        renderMiniQuiz(modId);
+      });
+    });
+    mount.querySelectorAll("[data-qbtn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.labQuizAnswers[btn.dataset.qbtn] = btn.dataset.val;
+        saveState();
+        renderMiniQuiz(modId);
+      });
+    });
+    mount.querySelectorAll("[data-qflip]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.qflip;
+        state.labQuizAnswers[id] = !state.labQuizAnswers[id];
+        saveState();
+        renderMiniQuiz(modId);
+      });
+    });
+  }
+
+  ["M01", "M02", "M03", "M04"].forEach(renderMiniQuiz);
+
+  // Track A/B tabs inside Labs
+  document.querySelectorAll(".track-tabs").forEach((grp) => {
+    grp.querySelectorAll(".track-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.show;
+        grp.querySelectorAll(".track-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        grp.querySelectorAll(".track-pane").forEach((p) => p.classList.toggle("active", p.dataset.pane === target));
+      });
+    });
+  });
+
+  // Lab & Module Checklists persistence
+  document.querySelectorAll("[data-labchk]").forEach((chk) => {
+    chk.checked = !!state.labChecklists[chk.dataset.labchk];
+    chk.addEventListener("change", () => {
+      state.labChecklists[chk.dataset.labchk] = chk.checked;
+      saveState();
+    });
+  });
+  document.querySelectorAll("[data-modchk]").forEach((chk) => {
+    chk.checked = !!state.modChecks[chk.dataset.modchk];
+    chk.addEventListener("change", () => {
+      state.modChecks[chk.dataset.modchk] = chk.checked;
+      saveState();
+    });
+  });
+
+  // 8 Global Self-Checks
+  const selfMount = document.getElementById("selfCheckMount");
+  selfMount.innerHTML = `<div class="checkpoint-strip" style="background:#eff6ff;border-color:#bfdbfe;">
+    <div class="checkpoint-title" style="color:#1d4ed8;">✅ 全課程 8 項核心自我檢核</div>
+    ${DATA.handbook.selfChecks.map((txt, idx) => {
+      const checked = !!state.selfChecks[String(idx)];
+      return `<label class="inline-chk"><input type="checkbox" data-selfchk="${idx}" ${checked ? "checked" : ""}><span>${renderMdInline(txt)}</span></label>`;
+    }).join("")}
+  </div>`;
+  selfMount.querySelectorAll("[data-selfchk]").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      state.selfChecks[chk.dataset.selfchk] = chk.checked;
+      saveState();
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // 5. Appendix A Wizard & Appendix B Cheat Sheet
+  // -------------------------------------------------------------------------
+  function renderWizard() {
+    const mount = document.getElementById("wizardMount");
+    const list = DATA.extras.wizardScenarios;
+    const active = list.find((s) => s.id === state.wizardActiveId) || list[0];
+    mount.innerHTML = `
+      <div class="wiz-chips">
+        ${list.map((s) => `<button type="button" class="wiz-chip ${s.id === active.id ? "active" : ""}" data-wiz="${s.id}">${escapeHtml(s.label)}</button>`).join("")}
+      </div>
+      <div class="wiz-panel">
+        <div style="font-size:12.5px;font-weight:800;color:var(--indigo);margin-bottom:4px;">🔍 題幹關鍵線索：${escapeHtml(active.trigger)}</div>
+        <div style="margin-bottom:6px;"><strong>✅ 正確判斷：</strong>${escapeHtml(active.solution)}</div>
+        <div style="color:var(--danger);font-weight:600;font-size:13.5px;">🚫 必刪誘答：${escapeHtml(active.avoid)}</div>
+      </div>
+    `;
+    mount.querySelectorAll("[data-wiz]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.wizardActiveId = btn.dataset.wiz;
+        saveState();
+        renderWizard();
+      });
+    });
+  }
+  renderWizard();
+
+  function renderCheatSheet() {
+    const mount = document.getElementById("cheatSheetMount");
+    mount.classList.toggle("mantra-masked", state.cheatMasked);
+    document.getElementById("btnMaskCheat").textContent = state.cheatMasked ? "👁️ 顯示全部口訣" : "🙈 遮罩背誦模式";
+    mount.innerHTML = `
+      <table class="book-table">
+        <thead><tr><th style="width:140px;">主題</th><th>秒殺口訣${state.cheatMasked ? "（點擊單列翻開）" : ""}</th></tr></thead>
+        <tbody>
+          ${DATA.handbook.cheatSheet.map((r) => `<tr><td><strong>${renderMdInline(r.topic)}</strong></td><td class="mantra-cell">${renderMdInline(r.mantra)}</td></tr>`).join("")}
+        </tbody>
+      </table>
+    `;
+    mount.querySelectorAll("tbody tr").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        if (state.cheatMasked) tr.classList.toggle("revealed");
+      });
+    });
+  }
+  renderCheatSheet();
+
+  document.getElementById("btnMaskCheat").addEventListener("click", () => {
+    state.cheatMasked = !state.cheatMasked;
+    saveState();
+    renderCheatSheet();
+  });
+  document.getElementById("btnPrintCheat").addEventListener("click", () => window.print());
+  document.getElementById("btnPrintCheat2").addEventListener("click", () => window.print());
+
+  // -------------------------------------------------------------------------
+  // 6. Slide-Out Glossary Drawer + Flashcards
+  // -------------------------------------------------------------------------
+  let drawerZone = "ALL";
+  let drawerFlashcard = false;
+  let fcIdx = 0;
+  let fcFlipped = false;
+
+  const drawer = document.getElementById("glossaryDrawer");
+  const backdrop = document.getElementById("drawerBackdrop");
+
+  function toggleDrawer(open) {
+    drawer.classList.toggle("hidden", !open);
+    backdrop.classList.toggle("hidden", !open);
+    if (open) renderDrawer();
+  }
+
+  document.getElementById("btnOpenGlossary").addEventListener("click", () => toggleDrawer(true));
+  document.getElementById("btnCloseGlossary").addEventListener("click", () => toggleDrawer(false));
+  backdrop.addEventListener("click", () => toggleDrawer(false));
+
+  document.getElementById("btnDrawerMode").addEventListener("click", () => {
+    drawerFlashcard = !drawerFlashcard;
+    fcFlipped = false;
+    document.getElementById("btnDrawerMode").textContent = drawerFlashcard ? "📋 列表" : "🃏 閃卡";
+    renderDrawer();
+  });
+  document.getElementById("drawerSearch").addEventListener("input", () => {
+    fcIdx = 0;
+    renderDrawer();
+  });
+
+  function renderDrawer() {
+    const totalDict = DATA.glossary.terms.length + DATA.glossary.triggers.length;
+    const mastered = Object.values(state.masteredTerms).filter(Boolean).length;
+    document.getElementById("drawerMasterStat").textContent = `已熟記：${mastered} / ${totalDict}`;
+
+    const zones = [{ id: "ALL", label: "全部" }, ...DATA.glossary.zones.map((z) => ({ id: z.id, label: z.id + "區" })), { id: "I", label: "I區觸發字" }];
+    const zBar = document.getElementById("drawerZones");
+    zBar.innerHTML = zones.map((z) => `<button type="button" class="wiz-chip ${drawerZone === z.id ? "active" : ""}" data-dz="${z.id}">${z.label}</button>`).join("");
+    zBar.querySelectorAll("[data-dz]").forEach((b) => {
+      b.addEventListener("click", () => {
+        drawerZone = b.dataset.dz;
+        fcIdx = 0;
+        fcFlipped = false;
+        renderDrawer();
+      });
+    });
+
+    const q = (document.getElementById("drawerSearch").value || "").trim().toLowerCase();
+    const cards = [];
+    if (drawerZone === "ALL" || (drawerZone >= "A" && drawerZone <= "H")) {
+      DATA.glossary.terms.forEach((t) => {
+        if (drawerZone !== "ALL" && t.zone !== drawerZone) return;
+        if (q && !`${t.id} ${t.en} ${t.zh} ${t.analogy} ${t.tip}`.toLowerCase().includes(q)) return;
+        cards.push({ key: t.id, id: t.id, en: t.en, zh: t.zh, analogy: t.analogy, tip: t.tip });
+      });
+    }
+    if (drawerZone === "ALL" || drawerZone === "I") {
+      DATA.glossary.triggers.forEach((tr, idx) => {
+        if (q && !`${tr.en} ${tr.zh} ${tr.hint}`.toLowerCase().includes(q)) return;
+        cards.push({ key: `I-${idx}`, id: `I${idx + 1}`, en: tr.en, zh: tr.zh, analogy: "考題英文觸發字", tip: tr.hint });
+      });
+    }
+
+    const content = document.getElementById("drawerContent");
+    if (!cards.length) {
+      content.innerHTML = `<p class="muted">找不到符合「${escapeHtml(q)}」的詞條。</p>`;
+      return;
+    }
+
+    if (drawerFlashcard) {
+      if (fcIdx >= cards.length) fcIdx = 0;
+      const c = cards[fcIdx];
+      const isM = !!state.masteredTerms[c.key];
+      content.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="muted">第 ${fcIdx + 1} / ${cards.length} 張</span>
+          <button type="button" class="tool-btn ${isM ? "primary" : ""}" id="btnFcMaster">${isM ? "✅ 已熟記" : "☆ 標記熟記"}</button>
+        </div>
+        <div class="flashcard-box" id="drawerFcBox">
+          <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:6px;">${escapeHtml(c.id)}</div>
+          <div style="font-size:20px;font-weight:800;color:var(--ink-strong);">${renderMdInline(c.en)}</div>
+          <div style="font-size:15px;color:var(--ink-muted);margin-bottom:10px;">${renderMdInline(c.zh)}</div>
+          ${fcFlipped
+            ? `<div style="border-top:1px dashed #cbd5e1;padding-top:10px;font-size:13.5px;">
+                <div style="margin-bottom:6px;"><strong>🏫 比喻：</strong>${renderMdInline(c.analogy)}</div>
+                <div><strong>🎯 考點：</strong>${renderMdInline(c.tip)}</div>
+              </div>`
+            : `<div class="muted" style="font-size:12.5px;margin-top:16px;">👆 點擊卡片翻面看解答</div>`}
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;">
+          <button type="button" class="tool-btn" id="btnFcPrev">← 上一張</button>
+          <button type="button" class="tool-btn" id="btnFcNext">下一張 →</button>
+        </div>
+      `;
+      document.getElementById("drawerFcBox").addEventListener("click", () => { fcFlipped = !fcFlipped; renderDrawer(); });
+      document.getElementById("btnFcPrev").addEventListener("click", () => { fcIdx = (fcIdx - 1 + cards.length) % cards.length; fcFlipped = false; renderDrawer(); });
+      document.getElementById("btnFcNext").addEventListener("click", () => { fcIdx = (fcIdx + 1) % cards.length; fcFlipped = false; renderDrawer(); });
+      document.getElementById("btnFcMaster").addEventListener("click", () => {
+        state.masteredTerms[c.key] = !isM;
+        saveState();
+        renderDrawer();
+      });
+      return;
+    }
+
+    content.innerHTML = cards.map((c) => {
+      const isM = !!state.masteredTerms[c.key];
+      return `<div class="drawer-term-row">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div><strong>${escapeHtml(c.id)}｜${renderMdInline(c.en)}</strong>（${renderMdInline(c.zh)}）</div>
+          <button type="button" class="tool-btn" style="padding:2px 8px;font-size:12px;" data-dm="${escapeHtml(c.key)}">${isM ? "✅" : "☆"}</button>
+        </div>
+        <div class="muted" style="font-size:13px;margin-top:3px;">🏫 ${renderMdInline(c.analogy)}</div>
+        <div style="font-size:13px;margin-top:2px;">🎯 ${renderMdInline(c.tip)}</div>
+      </div>`;
+    }).join("");
+
+    content.querySelectorAll("[data-dm]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.dm;
+        state.masteredTerms[k] = !state.masteredTerms[k];
+        saveState();
+        renderDrawer();
+      });
+    });
+  }
+})();
+  </script>
+</body>
+</html>
